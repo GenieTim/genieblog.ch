@@ -73,6 +73,21 @@ yarn gh-pages
 
 ---
 
+## Testing
+
+End-to-end automated tests are implemented using [Playwright](https://playwright.dev/):
+
+```bash
+yarn test
+```
+
+The test suite validates:
+- **Search Functionality**: Modal triggers (button click, `/` and `⌘K` shortcuts, `ESC` close), proper icon dimensions, live match filtering, keyword highlighting, clean snippet entity decoding, and empty state handling.
+- **Startpage & Navigation**: Clean brand logo (without "ETH ZRH"), inline Bernhard Webstudio lead link, 2-button hero actions, consolidated `#about` dossier section, and backward-compatible redirects from legacy `/pages/en/about/`.
+- **Theme & Internationalization**: Dark/light mode switching, state persistence, and English/German bilingual language toggling.
+
+---
+
 ## Writing & Managing Posts
 
 Posts are organized by language and year:

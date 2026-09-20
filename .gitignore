@@ -9,6 +9,11 @@
 /resources/_gen/
 .hugo_build.lock
 
+# Playwright
+/test-results/
+/playwright-report/
+
+
 test.sh
 bin/upload-prod.sh
 bin/upload-stage.sh

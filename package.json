@@ -6,10 +6,12 @@
         "build": "hugo --minify",
         "staging": "hugo --minify -d build_staging -b https://test.genieblog.ch/genieblog",
         "gh-pages": "hugo --minify -d build_gh-pages -b https://genietim.github.io/genieblog.ch/",
-        "production": "hugo --minify -d build_production -b https://www.genieblog.ch"
+        "production": "hugo --minify -d build_production -b https://www.genieblog.ch",
+        "test": "playwright test"
     },
     "devDependencies": {
         "@inquirer/prompts": "^8.7.2",
+        "@playwright/test": "^1.63.0",
         "axios": "^1.20.0",
         "date-and-time": "^4.5.2",
         "deepl-translator": "^1.2.1",
