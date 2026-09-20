@@ -16,7 +16,6 @@
       </div>
       <div class="logo-text-group">
         <span class="logo-brand">{{ .Site.Title }}</span>
-        <span class="logo-status-pill desktop-only"><span class="status-live-dot"></span>ETH ZRH</span>
       </div>
     </a>
 
@@ -24,13 +23,13 @@
     <div class="nav-actions">
       <nav class="main-nav" id="main-nav" role="navigation" aria-label="Main Navigation">
         {{ $blogUrl := printf "/blog/%s/" .Language.Lang }}
-        {{ $aboutUrl := printf "/pages/%s/about/" .Language.Lang }}
+        {{ $aboutUrl := printf "%s#about" ("/" | relLangURL) }}
         {{ $imprintUrl := printf "/pages/%s/imprint/" .Language.Lang }}
 
         <a href="{{ $blogUrl }}" class="nav-link {{ if or (eq .Section "blog") (in .RelPermalink "/blog/") }}active{{ end }}">
           {{ i18n "menu_blog" }}
         </a>
-        <a href="{{ $aboutUrl }}" class="nav-link {{ if in .RelPermalink "about" }}active{{ end }}">
+        <a href="{{ $aboutUrl }}" class="nav-link">
           {{ i18n "menu_about" }}
         </a>
         <a href="{{ $imprintUrl }}" class="nav-link {{ if in .RelPermalink "imprint" }}active{{ end }}">

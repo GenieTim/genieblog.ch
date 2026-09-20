@@ -17,7 +17,7 @@ hero_title_line1:
 hero_title_line2:
   other: "und das Web."
 hero_subtitle:
-  other: "Hallo, ich bin Tim. Ich habe an der ETH Zürich in Materialwissenschaft promoviert, Computational Science studiert und führe das Bernhard Webstudio. Dieser Blog ist mein persönliches Notizbuch für Artikel über Programmierung, Materialsimulationen, LaTeX und praktische Lösungen."
+  other: "Hallo, ich bin Tim. Ich habe an der ETH Zürich in Materialwissenschaft promoviert, Computational Science studiert und führe das <a href=\"https://www.bernhard-webstudio.ch\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"lead-webstudio-link\">Bernhard Webstudio</a>. Dieser Blog ist mein persönliches Notizbuch für Artikel über Programmierung, Materialsimulationen, LaTeX und praktische Lösungen."
 hero_btn_blog:
   other: "Zum Blog"
 hero_btn_about:

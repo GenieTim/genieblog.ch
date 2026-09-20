@@ -9,23 +9,10 @@ aliases:
 layout: page
 ---
 
-Mein Name ist Tim Bernhard, geboren bin ich am 2. August 1996.
-Ich besuchte die Kantonsschule in Wiedikon und schloss diese im Frühling 2015 ab.
-Als Maturaarbeit habe ich meine Leidenschaft für programmiertechnische Projekte mit Hoffnungen für die Zukunft verbunden und das Unternehmen [_Bernhard Webstudio_](http://bernhard-webstudio.ch) gegründet.	 	
+<meta http-equiv="refresh" content="0; url=/de/#about">
+<script>window.location.replace('/de/#about');</script>
 
-Seitdem habe ich einen Bachelor in Chemieingenieurwesen an der ETH Zürich,
-dann einen Master in Rechnergestützten Wissenschaften an der ETH Zürich,
-und kürzlich meine Promotion im Fachbereich Materialwesen an der ETH Zürich abgeschlossen.
-
-Zögern Sie nicht mich zu kontaktieren, bei Fragen, Stellenangeboten 
-oder einfach nur einer lustigen Sache, die Sie im Internet gefunden haben:
-
-- [E-Mail](mailto:tim@bernhard-webstudio.ch)
-- [0763655579](tel:+41763655579)
-
-Ich bin auch in sozialen Netzwerken zu finden:
-
-- [Facebook](https://facebook.com/tim.genie.bernhard)
-- [Twitter](https://twitter.com/genie_tim)
-- [GitHub](https://github.com/genietim)
-- [LinkedIn](https://www.linkedin.com/in/timgeniebernhard/)
+<div style="padding: 2rem 0; text-align: center;">
+  <p>Die Über-mich-Seite befindet sich nun direkt auf der Startseite.</p>
+  <p><a href="/de/#about" class="btn-monolith-primary" style="display: inline-flex; margin-top: 1rem;">Zu Über Tim Bernhard →</a></p>
+</div>

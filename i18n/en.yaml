@@ -17,7 +17,7 @@ hero_title_line1:
 hero_title_line2:
   other: "& the Web."
 hero_subtitle:
-  other: "Hi, I’m Tim. I have a Ph.D. in Materials and a Master's in Computational Science from ETH Zürich, and I run Bernhard Webstudio. This blog is my personal notebook for software, simulations, LaTeX, and practical solutions."
+  other: "Hi, I’m Tim. I have a Ph.D. in Materials and a Master's in Computational Science from ETH Zürich, and I run <a href=\"https://www.bernhard-webstudio.ch\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"lead-webstudio-link\">Bernhard Webstudio</a>. This blog is my personal notebook for software, simulations, LaTeX, and practical solutions."
 hero_btn_blog:
   other: "Read the Blog"
 hero_btn_about:

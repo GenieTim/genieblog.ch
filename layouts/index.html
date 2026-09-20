@@ -10,7 +10,7 @@
         <span class="hero-title-bottom">{{ i18n "hero_title_line2" }}</span>
       </h1>
       <p class="hero-monolith-lead">
-        {{ i18n "hero_subtitle" }}
+        {{ i18n "hero_subtitle" | safeHTML }}
       </p>
     </div>
 
@@ -29,9 +29,6 @@
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <polyline points="19 12 12 19 5 12"></polyline>
         </svg>
-      </a>
-      <a href="{{ .Site.Params.social.webstudio }}" target="_blank" rel="noopener noreferrer" class="btn-monolith-outline">
-        <span>{{ i18n "hero_btn_studio" }} ↗</span>
       </a>
     </div>
 
@@ -112,8 +109,8 @@
   </div>
 </section>
 
-<!-- Author Dossier & Manifesto -->
-<section class="dossier-section">
+<!-- Author Dossier & About Section -->
+<section class="dossier-section" id="about">
   <div class="container-narrow">
     <div class="dossier-panel">
       <div class="dossier-profile">
@@ -122,26 +119,38 @@
           <span class="dossier-verified-badge" title="Verified Author">✓</span>
         </div>
         <div class="dossier-bio-content">
-          <div class="dossier-kicker">{{ if eq .Language.Lang "de" }}FORSCHUNGSNOTIZBUCH &amp; WEBSYSTEME{{ else }}RESEARCH NOTEBOOK &amp; WEB SYSTEMS{{ end }}</div>
-          <h2 class="dossier-name">{{ if eq .Language.Lang "de" }}Über Tim Bernhard &amp; dieses Blog{{ else }}About Tim Bernhard &amp; This Blog{{ end }}</h2>
-          <p class="dossier-text">
-            {{ i18n "about_snippet" }}
-          </p>
+          <div class="dossier-kicker">{{ if eq .Language.Lang "de" }}ÜBER MICH &amp; HINTERGRUND{{ else }}ABOUT ME &amp; BACKGROUND{{ end }}</div>
+          <h2 class="dossier-name">Tim Bernhard</h2>
+          <div class="dossier-text">
+            {{ if eq .Language.Lang "de" }}
+              <p style="margin-bottom: 0.75rem;">Mein Name ist Tim Bernhard (geboren 1996 in der Zürcher Agglomeration). Nach meiner Matura an der Kantonsschule Wiedikon im Frühling 2015 habe ich meine Leidenschaft für programmiertechnische Projekte und Webentwicklung mit der Gründung des <a href="https://www.bernhard-webstudio.ch" target="_blank" rel="noopener noreferrer" class="link-webstudio">Bernhard Webstudio</a> zum Beruf gemacht.</p>
+              <p style="margin-bottom: 0.75rem;">An der ETH Zürich schloss ich anschliessend einen Bachelor in Chemieingenieurwissenschaften ab, gefolgt von einem Master in Rechnergestützten Wissenschaften (Computational Science and Engineering) und meiner Promotion (Dr. sc. ETH) im Departement Materialwissenschaft.</p>
+              <p>Zögern Sie nicht mich zu kontaktieren — bei Fragen, Kooperationsideen oder interessanten Fundstücken aus dem Web.</p>
+            {{ else }}
+              <p style="margin-bottom: 0.75rem;">My name is Tim Bernhard (born 1996 in the Zurich area). After graduating from the Cantonal High School in Wiedikon in 2015, I turned my passion for software projects and web technologies into reality by founding <a href="https://www.bernhard-webstudio.ch" target="_blank" rel="noopener noreferrer" class="link-webstudio">Bernhard Webstudio</a>.</p>
+              <p style="margin-bottom: 0.75rem;">At ETH Zürich, I earned a Bachelor's degree in Chemical Engineering, followed by a Master's in Computational Science and Engineering (CSE), and completed my Ph.D. (Dr. sc. ETH) in the Department of Materials.</p>
+              <p>Don't hesitate to reach out — whether for collaborations, technical inquiries, or interesting discoveries from around the web.</p>
+            {{ end }}
+          </div>
           <div class="dossier-links">
-            <a href="{{ printf "/pages/%s/about/" .Language.Lang }}" class="dossier-link primary">
-              <span>{{ if eq .Language.Lang "de" }}Vollständiges Dossier lesen{{ else }}Read Full Dossier{{ end }} →</span>
+            <a href="mailto:tim@bernhard-webstudio.ch" class="dossier-link primary">
+              <span>✉ tim@bernhard-webstudio.ch</span>
+            </a>
+            <span class="dossier-link-divider">•</span>
+            <a href="tel:+41763655579" class="dossier-link">
+              <span>📞 +41 76 365 55 79</span>
             </a>
             <span class="dossier-link-divider">•</span>
             <a href="https://github.com/genietim" target="_blank" rel="noopener noreferrer" class="dossier-link">
-              GitHub ↗
+              <span>GitHub ↗</span>
+            </a>
+            <span class="dossier-link-divider">•</span>
+            <a href="https://www.linkedin.com/in/timgeniebernhard/" target="_blank" rel="noopener noreferrer" class="dossier-link">
+              <span>LinkedIn ↗</span>
             </a>
             <span class="dossier-link-divider">•</span>
             <a href="https://www.bernhard-webstudio.ch/projects" target="_blank" rel="noopener noreferrer" class="dossier-link">
-              {{ if eq .Language.Lang "de" }}Kundenprojekte ↗{{ else }}Client Projects ↗{{ end }}
-            </a>
-            <span class="dossier-link-divider">•</span>
-            <a href="mailto:tim@genieblog.ch" class="dossier-link">
-              {{ if eq .Language.Lang "de" }}Kontakt / CV ✉{{ else }}Contact / CV ✉{{ end }}
+              <span>{{ if eq .Language.Lang "de" }}Webstudio Projekte ↗{{ else }}Webstudio Projects ↗{{ end }}</span>
             </a>
           </div>
         </div>

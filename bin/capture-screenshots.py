@@ -71,6 +71,22 @@ targets = [
         "width": 390,
         "height": 844,
         "mobile": True
+    },
+    {
+        "name": "desktop-search-modal.png",
+        "url": f"http://localhost:{PORT}/?theme=dark",
+        "width": 1280,
+        "height": 850,
+        "mobile": False,
+        "action": "document.querySelector('.search-trigger-btn').click(); setTimeout(() => { const inp = document.getElementById('search-modal-input'); if(inp) { inp.value = 'latex'; inp.dispatchEvent(new Event('input')); } }, 200);"
+    },
+    {
+        "name": "desktop-about-section.png",
+        "url": f"http://localhost:{PORT}/?theme=dark",
+        "width": 1280,
+        "height": 850,
+        "mobile": False,
+        "action": "document.getElementById('about').scrollIntoView();"
     }
 ]
 
@@ -140,6 +156,10 @@ def capture_target(target):
             "mobile": target["mobile"]
         })
         time.sleep(0.8) # allow canvas & fonts to render
+
+        if target.get("action"):
+            cdp_cmd(5, "Runtime.evaluate", {"expression": target["action"]})
+            time.sleep(1.0) # allow search index load and results render
 
         shot = cdp_cmd(2, "Page.captureScreenshot", {"format": "png"})
         raw_bytes = base64.b64decode(shot["result"]["data"])

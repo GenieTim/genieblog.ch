@@ -79,30 +79,43 @@
   const searchCloseBtn = document.getElementById('search-close-btn');
 
   let searchIndex = null;
+  let fetchPromise = null;
   let selectedIndex = -1;
 
-  async function loadSearchIndex() {
-    if (searchIndex) return;
-    try {
-      const lang = document.documentElement.lang || 'en';
-      const url = lang === 'de' ? '/de/search.json' : '/search.json';
-      const res = await fetch(url);
-      if (res.ok) {
-        searchIndex = await res.json();
-      }
-    } catch (err) {
-      console.warn('Could not load search index', err);
-    }
+  function loadSearchIndex() {
+    if (searchIndex) return Promise.resolve(searchIndex);
+    if (fetchPromise) return fetchPromise;
+
+    const dataUrl = searchModal ? searchModal.getAttribute('data-search-url') : null;
+    const lang = document.documentElement.lang || 'en';
+    const url = dataUrl || (lang === 'de' ? '/de/search.json' : '/search.json');
+
+    fetchPromise = fetch(url)
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        searchIndex = data;
+        return data;
+      })
+      .catch(err => {
+        console.warn('Could not load search index', err);
+        fetchPromise = null;
+        return null;
+      });
+
+    return fetchPromise;
   }
 
-  function openSearch() {
+  async function openSearch() {
     if (!searchModal) return;
-    loadSearchIndex();
     searchModal.classList.add('active');
     searchModal.setAttribute('aria-hidden', 'false');
     setTimeout(() => {
       if (searchInput) searchInput.focus();
     }, 50);
+    await loadSearchIndex();
   }
 
   function closeSearch() {
@@ -114,7 +127,11 @@
     selectedIndex = -1;
   }
 
-  searchTriggers.forEach(btn => btn.addEventListener('click', openSearch));
+  searchTriggers.forEach(btn => {
+    btn.addEventListener('click', openSearch);
+    btn.addEventListener('mouseenter', loadSearchIndex, { once: true });
+    btn.addEventListener('focus', loadSearchIndex, { once: true });
+  });
   if (searchCloseBtn) searchCloseBtn.addEventListener('click', closeSearch);
 
   if (searchModal) {
@@ -137,11 +154,26 @@
 
   // Search filter and render
   if (searchInput && searchResults) {
-    searchInput.addEventListener('input', (e) => {
+    searchInput.addEventListener('input', async (e) => {
       const query = e.target.value.trim().toLowerCase();
-      if (!query || !searchIndex || searchIndex.length === 0) {
+      if (!query) {
         searchResults.innerHTML = '';
         return;
+      }
+
+      if (!searchIndex) {
+        searchResults.innerHTML = `
+          <div style="padding: 1.5rem; text-align: center; color: var(--text-muted);">
+            Loading search index...
+          </div>`;
+        await loadSearchIndex();
+        if (!searchIndex || searchIndex.length === 0) {
+          searchResults.innerHTML = `
+            <div style="padding: 1.5rem; text-align: center; color: var(--text-muted);">
+              Could not load search index.
+            </div>`;
+          return;
+        }
       }
 
       const words = query.split(/\s+/).filter(Boolean);
@@ -203,8 +235,15 @@
     });
   }
 
+  function decodeEntities(str) {
+    const txt = document.createElement('textarea');
+    txt.innerHTML = str;
+    return txt.value;
+  }
+
   function highlight(text, words) {
-    let html = escapeHtml(text);
+    let clean = decodeEntities(text || '');
+    let html = escapeHtml(clean);
     words.forEach(word => {
       if (!word) return;
       const regex = new RegExp(`(${escapeRegex(word)})`, 'gi');

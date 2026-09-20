@@ -1502,47 +1502,70 @@ button, input {
 .search-dialog {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   width: 100%;
-  max-width: 640px;
-  box-shadow: var(--shadow-lg);
+  max-width: 600px;
+  box-shadow: var(--shadow-lg), 0 20px 45px rgba(0, 0, 0, 0.4);
   overflow: hidden;
-  transform: scale(0.96);
-  transition: transform 0.2s ease-out;
+  transform: scale(0.96) translateY(-10px);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
 }
 
 .search-modal-backdrop.active .search-dialog {
-  transform: scale(1);
+  transform: scale(1) translateY(0);
 }
 
 .search-dialog-header {
   display: flex;
   align-items: center;
-  padding: 1rem 1.25rem;
+  padding: 0.9rem 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
   gap: 0.75rem;
+  background: var(--bg-card);
+}
+
+.search-dialog-icon {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px;
+  min-height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+  flex-shrink: 0;
+  color: var(--text-muted);
 }
 
 .search-dialog-input {
   flex: 1;
   background: transparent;
   border: none;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--text-primary);
   outline: none;
   font-family: inherit;
 }
 
 .search-dialog-close {
-  background: none;
+  background: transparent;
   border: none;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 0.25rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.search-dialog-close:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface);
 }
 
 .search-results-list {
-  max-height: 60vh;
+  max-height: 55vh;
   overflow-y: auto;
   padding: 0.5rem 0;
 }
@@ -1551,6 +1574,7 @@ button, input {
   display: block;
   padding: 0.85rem 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
+  text-decoration: none !important;
   transition: background-color var(--transition-fast);
 }
 
@@ -1559,19 +1583,55 @@ button, input {
 }
 
 .search-result-item:hover, .search-result-item.selected {
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
 }
 
 .search-result-title {
   font-weight: 700;
+  font-size: 0.98rem;
   color: var(--text-primary);
   margin-bottom: 0.25rem;
 }
 
 .search-result-snippet {
   font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.search-footer-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-  line-height: 1.4;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+/* Bernhard Webstudio Inline Links & Scroll Margins */
+.lead-webstudio-link,
+.link-webstudio {
+  color: #32cd32;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+
+[data-theme="light"] .lead-webstudio-link,
+[data-theme="light"] .link-webstudio {
+  color: #1e7e1e;
+}
+
+.lead-webstudio-link:hover,
+.link-webstudio:hover {
+  text-decoration-thickness: 2px;
+}
+
+#about {
+  scroll-margin-top: 5rem;
 }
 
 /* ==========================================================================

@@ -1,27 +1,27 @@
-<div class="search-modal-backdrop" id="search-modal" aria-hidden="true" role="dialog" aria-modal="true">
+<div class="search-modal-backdrop" id="search-modal" aria-hidden="true" role="dialog" aria-modal="true" data-search-url="{{ "search.json" | relLangURL }}">
   <div class="search-dialog">
-    <div class="search-input-wrapper">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <div class="search-dialog-header">
+      <svg class="search-dialog-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
       <input type="text"
-             class="search-input"
+             class="search-dialog-input"
              id="search-modal-input"
              placeholder="{{ i18n "search_placeholder" }}"
              autocomplete="off"
              spellcheck="false"
              aria-label="{{ i18n "search_placeholder" }}">
-      <button type="button" class="search-close-btn" id="search-close-btn" aria-label="Close search">&times;</button>
+      <button type="button" class="search-dialog-close" id="search-close-btn" aria-label="Close search">&times;</button>
     </div>
 
-    <div class="search-results" id="search-results" role="listbox">
+    <div class="search-results-list" id="search-results" role="listbox">
       <!-- Live search results inserted via JavaScript -->
     </div>
 
     <div class="search-footer-hint">
       <span>{{ i18n "search_hint" }}</span>
-      <span style="font-family: var(--font-mono);">⚡ Hugo Static Search</span>
+      <span style="font-family: var(--font-mono); color: var(--accent-emerald);">⚡ Hugo Static Search</span>
     </div>
   </div>
 </div>
