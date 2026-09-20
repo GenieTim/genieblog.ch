@@ -1,0 +1,15 @@
+{{ define "main" }}
+
+<article class="container-narrow" style="padding: 3.5rem 1.5rem;">
+  <header style="margin-bottom: 2.5rem; text-align: center;">
+    <h1 style="font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 0.5rem;">
+      {{ .Title }}
+    </h1>
+  </header>
+
+  <div class="prose" style="background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-sm);">
+    {{ .Content }}
+  </div>
+</article>
+
+{{ end }}

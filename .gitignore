@@ -4,10 +4,10 @@
 .DS_Store
 .cache
 
-/source/assets/build/*
-/source/service-worker.js
-/source/workbox-*.js
-/source/*.js.map
+# Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
 
 test.sh
 bin/upload-prod.sh
@@ -17,4 +17,3 @@ bin/upload-stage.sh
 
 cache
 
-source/_posts_de/2026/2026-01-01-starkstrombefehl-loesungen.md

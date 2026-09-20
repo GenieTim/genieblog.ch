@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section style="padding: 3.5rem 0;">
+  <div class="container">
+    <div style="margin-bottom: 2.5rem; text-align: center;">
+      <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.02em; color: var(--text-primary);">
+        {{ .Title }}
+      </h1>
+    </div>
+    <div class="posts-grid">
+      {{ range .Pages }}
+        {{ partial "post-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

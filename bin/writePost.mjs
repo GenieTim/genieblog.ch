@@ -102,7 +102,7 @@ function getSubscriptionKey() {
  * @param {string} slug The slug of the post
  */
 function getFileName(language, date, slug) {
-  return __dirname + '/../source/_posts_' + language + "/" + date.getFullYear() + "/" + dateTime.format(date, 'YYYY-MM-DD') + "-" + slug + ".md"
+  return __dirname + '/../content/' + language + "/blog/" + date.getFullYear() + "/" + dateTime.format(date, 'YYYY-MM-DD') + "-" + slug + ".md"
 }
 
 /**
@@ -155,29 +155,16 @@ async function translateMarkdownString(text, sourceLanguage, targetLanguage) {
  * @param {array} posts An array of post objects to access
  */
 function getFileContent(author, date, language, posts) {
+  const translationKey = posts['en'] ? posts['en'].slug : posts[language].slug;
   let fileContent = `---
-author: ${author}
-categories:
-cover_image: false
-canonical_url: https://www.genieblog.ch/blog/${language}/${dateTime.format(date, 'YYYY')}/${posts[language].slug}
-date: ${dateTime.format(date, 'YYYY-MM-DD HH:mm:ss')}
-description: false
-draft: false
-extends: _layouts.post
-language: ${language}
-layout: post
-slug: ${posts[language].slug}
-social_image: false
-template: post
 title: "${posts[language].title}"
-translations:
-`;
-
-  for (var otherLanguage in posts) {
-    fileContent += "  " + otherLanguage + ": " + posts[otherLanguage].slug + "\n";
-  }
-
-  fileContent += `---
+date: '${dateTime.format(date, 'YYYY-MM-DD HH:mm:ss')}'
+author: ${author}
+slug: ${posts[language].slug}
+draft: false
+categories: []
+translationKey: ${translationKey}
+---
 
 ${posts[language].content}
 `;

@@ -1,0 +1,33 @@
+{{ define "main" }}
+
+<section style="padding: 3.5rem 0;">
+  <div class="container">
+    <div style="margin-bottom: 2.5rem; text-align: center;">
+      <div style="margin-bottom: 0.5rem;">
+        <span class="category-pill" style="font-size: 0.85rem; padding: 0.3rem 0.9rem;">
+          {{ i18n "categories" }}
+        </span>
+      </div>
+      <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 0.75rem;">
+        {{ .Title }}
+      </h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">
+        {{ len .Pages }} {{ if eq (len .Pages) 1 }}article{{ else }}articles{{ end }}
+      </p>
+    </div>
+
+    <div class="posts-grid">
+      {{ range .Pages }}
+        {{ partial "post-card.html" . }}
+      {{ end }}
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+      <a href="{{ printf "/blog/%s/" .Language.Lang }}" class="btn-secondary">
+        ← {{ i18n "view_all_posts" }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{{ end }}

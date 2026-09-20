@@ -1,0 +1,27 @@
+{{ define "main" }}
+<section style="padding: 6rem 1.5rem; text-align: center;">
+  <div class="container-narrow">
+    <div style="font-size: 6rem; font-weight: 900; line-height: 1; margin-bottom: 1rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+      404
+    </div>
+    <h1 style="font-size: 2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 1rem;">
+      {{ if eq .Language.Lang "de" }}Seite nicht gefunden{{ else }}Page Not Found{{ end }}
+    </h1>
+    <p style="color: var(--text-secondary); font-size: 1.15rem; max-width: 480px; margin: 0 auto 2rem auto;">
+      {{ if eq .Language.Lang "de" }}
+        Die gewünschte Seite existiert leider nicht oder wurde verschoben.
+      {{ else }}
+        The page you are looking for doesn't exist or has moved.
+      {{ end }}
+    </p>
+    <div style="display: flex; justify-content: center; gap: 1rem;">
+      <a href="{{ "/" | relLangURL }}" class="btn-primary">
+        {{ if eq .Language.Lang "de" }}Zur Startseite{{ else }}Return Home{{ end }}
+      </a>
+      <a href="{{ printf "/blog/%s/" .Language.Lang }}" class="btn-secondary">
+        {{ if eq .Language.Lang "de" }}Zum Blog{{ else }}Explore Blog{{ end }}
+      </a>
+    </div>
+  </div>
+</section>
+{{ end }}

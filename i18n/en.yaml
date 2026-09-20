@@ -1,0 +1,118 @@
+menu_blog:
+  other: "Blog"
+menu_about:
+  other: "About"
+menu_imprint:
+  other: "Imprint"
+menu_search:
+  other: "Search"
+hero_badge:
+  other: "Tim Bernhard // ETH Zürich Ph.D. • Bernhard Webstudio"
+hero_developer:
+  other: "Computing Matter."
+hero_chemist:
+  other: "Architecting Systems."
+hero_title_line1:
+  other: "Materials, Code"
+hero_title_line2:
+  other: "& the Web."
+hero_subtitle:
+  other: "Hi, I’m Tim. I have a Ph.D. in Materials and a Master's in Computational Science from ETH Zürich, and I run Bernhard Webstudio. This blog is my personal notebook for software, simulations, LaTeX, and practical solutions."
+hero_btn_blog:
+  other: "Read the Blog"
+hero_btn_about:
+  other: "About Me"
+hero_btn_studio:
+  other: "Bernhard Webstudio"
+spec_1_label:
+  other: "01 / RESEARCH"
+spec_1_title:
+  other: "Materials Science"
+spec_1_desc:
+  other: "ETH Ph.D. in Materials and BSc in Chemical Engineering. Continuum mechanics, microstructure modeling, and molecular dynamics."
+spec_2_label:
+  other: "02 / COMPUTING"
+spec_2_title:
+  other: "Computational Science"
+spec_2_desc:
+  other: "ETH Master in CSE. Numerical methods, high-performance computing, Python tools, and LaTeX automation."
+spec_3_label:
+  other: "03 / STUDIO"
+spec_3_title:
+  other: "Bernhard Webstudio"
+spec_3_desc:
+  other: "Independent web development, fast static websites, and practical open-source utilities."
+hero_card1_title:
+  other: "Materials Science"
+hero_card1_desc:
+  other: "ETH Ph.D. in Materials and BSc in Chemical Engineering. Continuum mechanics, microstructure modeling, and molecular dynamics."
+hero_card2_title:
+  other: "Computational Science"
+hero_card2_desc:
+  other: "ETH Master in CSE. Numerical methods, high-performance computing, Python tools, and LaTeX automation."
+hero_card3_title:
+  other: "Bernhard Webstudio"
+hero_card3_desc:
+  other: "Independent web development, fast static websites, and practical open-source utilities."
+about_snippet:
+  other: "This is the personal website of Tim Bernhard. I use this space to share practical solutions, code, and notes on whatever I was missing when searching the web."
+from_the_blog:
+  other: "From the Blog"
+featured_posts:
+  other: "Featured Articles"
+latest_posts:
+  other: "Latest Articles"
+view_all_posts:
+  other: "Explore all articles in the blog →"
+read_more:
+  other: "Read article"
+read_time:
+  other: "min read"
+published_on:
+  other: "Published"
+updated_on:
+  other: "Updated"
+categories:
+  other: "Categories"
+all_categories:
+  other: "All Categories"
+posts_tagged_with:
+  other: "Articles in category"
+search_placeholder:
+  other: "Search articles, tags, code snippets... (Press /)"
+search_no_results:
+  other: "No matching articles found for"
+search_hint:
+  other: "ESC to close • ↑↓ to navigate • ENTER to select"
+old_post_warning:
+  other: "This post is older than 2 years. Codes, opinions, and technical specifics may be outdated."
+help_fix_github:
+  other: "Help improve this page or fix errors on"
+webmentions_title:
+  other: "Webmentions & Reactions"
+no_webmentions:
+  other: "No webmentions recorded yet for this post."
+likes:
+  other: "Likes"
+reposts:
+  other: "Reposts"
+bookmarks:
+  other: "Bookmarks"
+mentions:
+  other: "Mentions"
+older_post:
+  other: "Previous Article"
+newer_post:
+  other: "Next Article"
+footer_rights:
+  other: "All rights reserved."
+footer_built_with:
+  other: "Built with"
+footer_and:
+  other: "and"
+footer_source:
+  other: "Source code on"
+switch_language:
+  other: "Language"
+toggle_theme:
+  other: "Toggle Dark/Light Mode"

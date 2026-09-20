@@ -13,7 +13,7 @@ fetchWebmentions().then(webmentions => {
       .replace("index.html", "")
       .replace(/\/$/, "");
 
-    const filename = `${__dirname}/../source/data/webmentions/${slug}.json`;
+    const filename = `${__dirname}/../data/webmentions/${slug}.json`;
 
     if (!fs.existsSync(filename)) {
       ensureDirectoryExistence(filename);

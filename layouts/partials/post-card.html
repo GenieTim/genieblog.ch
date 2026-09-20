@@ -1,0 +1,45 @@
+<article class="post-card">
+  {{ with .Params.cover_image }}
+  <div class="post-card-cover">
+    {{ $imgSrc := . }}
+    {{ if not (or (hasPrefix . "http") (hasPrefix . "/")) }}
+      {{ $imgSrc = printf "/assets/images/%s" . }}
+    {{ end }}
+    <img src="{{ $imgSrc }}" alt="{{ $.Title }}" class="post-card-img" loading="lazy">
+  </div>
+  {{ end }}
+
+  <div class="post-card-body">
+    <div class="post-meta-row">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
+      <span>•</span>
+      <span>{{ .ReadingTime }} {{ i18n "read_time" }}</span>
+    </div>
+
+    <h3 class="post-card-title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h3>
+
+    <div class="post-card-excerpt">
+      {{ with .Description }}
+        {{ . }}
+      {{ else }}
+        {{ .Summary | plainify | truncate 140 }}
+      {{ end }}
+    </div>
+
+    <div class="post-card-footer">
+      <div>
+        {{ with .Params.categories }}
+          {{ $firstCat := index . 0 }}
+          <a href="{{ printf "/blog/%s/categories/%s/" $.Language.Lang ($firstCat | urlize) }}" class="category-pill">
+            {{ $firstCat }}
+          </a>
+        {{ end }}
+      </div>
+      <a href="{{ .RelPermalink }}" class="read-more-link" aria-label="{{ i18n "read_more" }}: {{ .Title }}">
+        {{ i18n "read_more" }} →
+      </a>
+    </div>
+  </div>
+</article>

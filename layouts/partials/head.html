@@ -1,0 +1,61 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<title>{{ if not .IsHome }}{{ .Title }} • {{ end }}{{ .Site.Title }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . }}{{ else }}{{ .Site.Params.siteDescription }}{{ end }}{{ end }}">
+<meta name="author" content="{{ with .Params.author }}{{ . }}{{ else }}{{ .Site.Params.siteAuthor }}{{ end }}">
+
+<!-- Canonical & Alternate Feeds -->
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">
+{{ end }}
+
+<!-- Multilingual alternate links -->
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{ end }}
+
+<!-- OpenGraph / Twitter Cards -->
+<meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} • {{ end }}{{ .Site.Title }}">
+<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . }}{{ else }}{{ .Site.Params.siteDescription }}{{ end }}{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+{{ with .Params.cover_image }}
+<meta property="og:image" content="{{ if hasPrefix . "http" }}{{ . }}{{ else if hasPrefix . "/" }}{{ . | absURL }}{{ else }}{{ printf "/assets/images/%s" . | absURL }}{{ end }}">
+{{ end }}
+
+<!-- Favicons -->
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/images/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/assets/images/favicon/site.webmanifest">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="theme-color" content="#0c1017">
+
+<!-- Webmentions -->
+<link rel="webmention" href="https://webmention.io/genieblog.ch/webmention">
+<link rel="pingback" href="https://webmention.io/genieblog.ch/xmlrpc">
+
+<!-- Typography: Space Grotesk & JetBrains Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Stylesheet -->
+{{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+<!-- Prevent FOUC with instant theme application -->
+<script>
+  (function() {
+    var params = new URLSearchParams(window.location.search);
+    var urlTheme = params.get('theme');
+    var stored = localStorage.getItem('theme');
+    var theme = urlTheme || stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (urlTheme) localStorage.setItem('theme', urlTheme);
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>

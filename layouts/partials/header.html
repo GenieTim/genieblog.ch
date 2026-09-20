@@ -1,0 +1,105 @@
+<a class="skip-link" href="#main-content">Skip to content ↓</a>
+
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <!-- Brand Logo -->
+    <a href="{{ "/" | relLangURL }}" class="logo-link" title="{{ .Site.Title }} home">
+      <div class="logo-icon-wrapper" aria-hidden="true">
+        <!-- Modern Crystallographic Hex Lattice Emblem -->
+        <svg class="logo-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <polygon points="12 2 21 7.2 21 16.8 12 22 3 16.8 3 7.2"></polygon>
+          <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+          <line x1="12" y1="2" x2="12" y2="9.5"></line>
+          <line x1="21" y1="16.8" x2="14.5" y2="13.2"></line>
+          <line x1="3" y1="16.8" x2="9.5" y2="13.2"></line>
+        </svg>
+      </div>
+      <div class="logo-text-group">
+        <span class="logo-brand">{{ .Site.Title }}</span>
+        <span class="logo-status-pill desktop-only"><span class="status-live-dot"></span>ETH ZRH</span>
+      </div>
+    </a>
+
+    <!-- Navigation -->
+    <div class="nav-actions">
+      <nav class="main-nav" id="main-nav" role="navigation" aria-label="Main Navigation">
+        {{ $blogUrl := printf "/blog/%s/" .Language.Lang }}
+        {{ $aboutUrl := printf "/pages/%s/about/" .Language.Lang }}
+        {{ $imprintUrl := printf "/pages/%s/imprint/" .Language.Lang }}
+
+        <a href="{{ $blogUrl }}" class="nav-link {{ if or (eq .Section "blog") (in .RelPermalink "/blog/") }}active{{ end }}">
+          {{ i18n "menu_blog" }}
+        </a>
+        <a href="{{ $aboutUrl }}" class="nav-link {{ if in .RelPermalink "about" }}active{{ end }}">
+          {{ i18n "menu_about" }}
+        </a>
+        <a href="{{ $imprintUrl }}" class="nav-link {{ if in .RelPermalink "imprint" }}active{{ end }}">
+          {{ i18n "menu_imprint" }}
+        </a>
+      </nav>
+
+      <!-- Search Trigger -->
+      <button type="button" class="search-btn search-trigger-btn" aria-label="{{ i18n "menu_search" }}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="search-label">{{ i18n "menu_search" }}</span>
+        <kbd class="desktop-only">⌘K</kbd>
+      </button>
+
+      <!-- Language Selector -->
+      <div class="lang-switcher" aria-label="{{ i18n "switch_language" }}">
+        {{ $currentLang := .Language.Lang }}
+        {{ range hugo.Sites }}
+          {{ $targetLang := .Language.Lang }}
+          {{ $targetUrl := "" }}
+          {{ range $.AllTranslations }}
+            {{ if eq .Language.Lang $targetLang }}
+              {{ $targetUrl = .RelPermalink }}
+            {{ end }}
+          {{ end }}
+          {{ if eq $targetUrl "" }}
+            {{ $targetUrl = .Home.RelPermalink }}
+          {{ end }}
+
+          <a href="{{ $targetUrl }}"
+             class="lang-btn {{ if eq $currentLang $targetLang }}active{{ end }}"
+             title="Switch to {{ .Language.Label }}"
+             aria-current="{{ if eq $currentLang $targetLang }}true{{ else }}false{{ end }}">
+            {{ $targetLang }}
+          </a>
+        {{ end }}
+      </div>
+
+      <!-- Theme Switcher -->
+      <button type="button" class="theme-btn theme-toggle-btn" aria-label="{{ i18n "toggle_theme" }}" title="{{ i18n "toggle_theme" }}">
+        <!-- Sun icon (for dark mode) -->
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon icon (for light mode) -->
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <!-- Mobile Nav Toggle -->
+      <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

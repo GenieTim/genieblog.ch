@@ -1,0 +1,118 @@
+menu_blog:
+  other: "Blog"
+menu_about:
+  other: "Über mich"
+menu_imprint:
+  other: "Impressum"
+menu_search:
+  other: "Suchen"
+hero_badge:
+  other: "Tim Bernhard // ETH Zürich Ph.D. • Bernhard Webstudio"
+hero_developer:
+  other: "Materie berechnen."
+hero_chemist:
+  other: "Systeme architekturieren."
+hero_title_line1:
+  other: "Material, Code"
+hero_title_line2:
+  other: "und das Web."
+hero_subtitle:
+  other: "Hallo, ich bin Tim. Ich habe an der ETH Zürich in Materialwissenschaft promoviert, Computational Science studiert und führe das Bernhard Webstudio. Dieser Blog ist mein persönliches Notizbuch für Artikel über Programmierung, Materialsimulationen, LaTeX und praktische Lösungen."
+hero_btn_blog:
+  other: "Zum Blog"
+hero_btn_about:
+  other: "Über mich"
+hero_btn_studio:
+  other: "Bernhard Webstudio"
+spec_1_label:
+  other: "01 / FORSCHUNG"
+spec_1_title:
+  other: "Materialwissenschaft"
+spec_1_desc:
+  other: "Doktorat in Materialwissenschaft und BSc in Chemieingenieurwissenschaften an der ETH Zürich. Kontinuumsmechanik, Mikrostrukturen und Molekulardynamik."
+spec_2_label:
+  other: "02 / INFORMATIK"
+spec_2_title:
+  other: "Computational Science"
+spec_2_desc:
+  other: "Master in CSE an der ETH Zürich. Numerische Methoden, High-Performance Computing, Python-Tools und LaTeX-Automatisierung."
+spec_3_label:
+  other: "03 / STUDIO"
+spec_3_title:
+  other: "Bernhard Webstudio"
+spec_3_desc:
+  other: "Unabhängige Webentwicklung, schnelle statische Websites und praxisnahe Open-Source-Tools."
+hero_card1_title:
+  other: "Materialwissenschaft"
+hero_card1_desc:
+  other: "Doktorat in Materialwissenschaft und BSc in Chemieingenieurwissenschaften an der ETH Zürich. Kontinuumsmechanik, Mikrostrukturen und Molekulardynamik."
+hero_card2_title:
+  other: "Computational Science"
+hero_card2_desc:
+  other: "Master in CSE an der ETH Zürich. Numerische Methoden, High-Performance Computing, Python-Tools und LaTeX-Automatisierung."
+hero_card3_title:
+  other: "Bernhard Webstudio"
+hero_card3_desc:
+  other: "Unabhängige Webentwicklung, schnelle statische Websites und praxisnahe Open-Source-Tools."
+about_snippet:
+  other: "Dies ist die persönliche Website von Tim Bernhard. Ich nutze diesen Blog, um praktische Lösungen, Code und Notizen festzuhalten, die mir bei der Websuche gefehlt haben."
+from_the_blog:
+  other: "Aus dem Blog"
+featured_posts:
+  other: "Ausgewählte Beiträge"
+latest_posts:
+  other: "Aktuelle Beiträge"
+view_all_posts:
+  other: "Alle Beiträge im Blog entdecken →"
+read_more:
+  other: "Beitrag lesen"
+read_time:
+  other: "Min. Lesezeit"
+published_on:
+  other: "Veröffentlicht am"
+updated_on:
+  other: "Aktualisiert am"
+categories:
+  other: "Kategorien"
+all_categories:
+  other: "Alle Kategorien"
+posts_tagged_with:
+  other: "Beiträge in der Kategorie"
+search_placeholder:
+  other: "Beiträge, Stichworte, Code durchsuchen... (Taste /)"
+search_no_results:
+  other: "Keine Beiträge gefunden für"
+search_hint:
+  other: "ESC zum Schliessen • ↑↓ zum Navigieren • ENTER zum Öffnen"
+old_post_warning:
+  other: "Dieser Beitrag ist älter als 2 Jahre. Meinungen, Codes und Fakten könnten veraltet sein."
+help_fix_github:
+  other: "Fehler entdeckt oder Ergänzungen? Mitmachen auf"
+webmentions_title:
+  other: "Webmentions & Reaktionen"
+no_webmentions:
+  other: "Noch keine Webmentions für diesen Beitrag vorhanden."
+likes:
+  other: "Gefällt mir"
+reposts:
+  other: "Geteilt"
+bookmarks:
+  other: "Lesezeichen"
+mentions:
+  other: "Erwähnungen"
+older_post:
+  other: "Vorheriger Beitrag"
+newer_post:
+  other: "Nächster Beitrag"
+footer_rights:
+  other: "Alle Rechte vorbehalten."
+footer_built_with:
+  other: "Erstellt mit"
+footer_and:
+  other: "und"
+footer_source:
+  other: "Quellcode auf"
+switch_language:
+  other: "Sprache"
+toggle_theme:
+  other: "Design wechseln (Hell/Dunkel)"

@@ -1,0 +1,13 @@
+{{- $pages := where .Site.RegularPages "Section" "blog" -}}
+{{- $index := slice -}}
+{{- range $pages -}}
+  {{- $cats := slice -}}
+  {{- with .Params.categories -}}
+    {{- range . -}}
+      {{- $cats = $cats | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $item := dict "title" .Title "permalink" .RelPermalink "date" (.Date.Format "2006-01-02") "summary" (.Summary | plainify | truncate 160) "categories" $cats "content" (.Plain | truncate 300) -}}
+  {{- $index = $index | append $item -}}
+{{- end -}}
+{{- $index | jsonify -}}

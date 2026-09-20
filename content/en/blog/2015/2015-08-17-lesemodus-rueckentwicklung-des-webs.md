@@ -1,0 +1,24 @@
+---
+title: Reading mode - destruction of the currently known web?
+date: '2015-08-17 11:19:45+00:00'
+author: Tim Bernhard
+slug: lesemodus-rueckentwicklung-des-webs
+draft: false
+translationKey: 2015-08-17-lesemodus-rueckentwicklung-des-webs
+aliases:
+  - /lesemodus-rueckentwicklung-des-webs/
+  - /lesemodus-rueckentwicklung-des-webs
+---
+
+More and more devices with Internet access are offering the option in the browser to display the website as text with the pictures without style.
+Depending on the browser, this function is called "Reader View" or "Read mode", for example.
+The amazing thing about this is that, according to my observations, it means a step backwards on the path of web development.
+In reading mode, as at the very beginning of the Internet, the pages are only displayed with the most basic HTML tags: only the different headings, links and paragraphs are used.
+This mode actually makes reading much easier and therefore offers a lot of potential.
+However, I still see some weaknesses.
+On the one hand, the web pages are still fully loaded and therefore consume as much internet performance.
+On the other hand, the style of the reading mode does not correspond to the standard style of the browser for some unknown reason - so if a developer thinks they can take it easy and don't apply any styles because their page has to be read, they was unfortunately wrong.
+The standard layout is still full 90s and it is not to be expected that the user will switch on the Reader View.
+Instead, they go to another website they like better ...
+
+Have you looked at this article in reading mode? Is my opinion too far-fetched for you? Write your answer in the comments!

@@ -1,0 +1,100 @@
+baseURL: "https://www.genieblog.ch/"
+title: "genieblog.ch"
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: false
+enableRobotsTXT: true
+summaryLength: 40
+
+taxonomies:
+  category: categories
+  tag: tags
+
+mediaTypes:
+  application/json:
+    suffixes:
+      - json
+
+outputFormats:
+  SearchIndex:
+    mediaType: "application/json"
+    baseName: "search"
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - SearchIndex
+  section:
+    - HTML
+    - RSS
+  page:
+    - HTML
+  taxonomy:
+    - HTML
+    - RSS
+  term:
+    - HTML
+    - RSS
+
+languages:
+  en:
+    locale: en
+    label: English
+    weight: 1
+    contentDir: content/en
+    title: "genieblog.ch"
+    params:
+      siteName: "genieblog.ch"
+      siteAuthor: "Tim Bernhard"
+      siteDescription: "A genius for a genius — Tim Bernhard's personal website & tech blog"
+      tagline: "Materials Science, Code & Web Development"
+      inspirationToken: "Z3slYfqL"
+    permalinks:
+      page:
+        blog: /blog/en/:year/:slug/
+        pages: /pages/en/:slug/
+        categories: /blog/en/categories/:slug/
+
+  de:
+    locale: de
+    label: Deutsch
+    weight: 2
+    contentDir: content/de
+    title: "genieblog.ch"
+    params:
+      siteName: "genieblog.ch"
+      siteAuthor: "Tim Bernhard"
+      siteDescription: "A genius for a genius — Tim Bernhards persönliche Website & Tech-Blog"
+      tagline: "Materialwissenschaft, Code & Webentwicklung"
+      inspirationToken: "Z3slYfqL"
+    permalinks:
+      page:
+        blog: ../blog/de/:year/:slug/
+        pages: ../pages/de/:slug/
+        categories: ../blog/de/categories/:slug/
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    style: github-dark
+    lineNos: false
+    guessSyntax: true
+    tabWidth: 2
+
+params:
+  siteName: "genieblog.ch"
+  siteAuthor: "Tim Bernhard"
+  siteDescription: "A genius for a genius"
+  inspirationToken: "Z3slYfqL"
+  social:
+    github: "https://github.com/genietim"
+    twitter: "https://twitter.com/genie_tim"
+    facebook: "https://facebook.com/tim.genie.bernhard"
+    linkedin: "https://www.linkedin.com/in/timgeniebernhard/"
+    email: "tim@genieblog.ch"
+    phone: "+41 76 365 55 79"
+    webstudio: "https://www.bernhard-webstudio.ch"
