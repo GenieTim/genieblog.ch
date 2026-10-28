@@ -36,7 +36,7 @@
       <div class="footer-nav">
         <div class="footer-col-title">INDEX // DIRECTORY</div>
         <ul class="footer-nav-list">
-          <li><a href="{{ printf "/blog/%s/" .Language.Lang }}">{{ i18n "menu_blog" }}</a></li>
+          <li><a href="{{ "blog/" | relLangURL }}">{{ i18n "menu_blog" }}</a></li>
           <li><a href="{{ printf "/pages/%s/about/" .Language.Lang }}">{{ i18n "menu_about" }}</a></li>
           <li><a href="{{ printf "/pages/%s/imprint/" .Language.Lang }}">{{ i18n "menu_imprint" }}</a></li>
           <li><a href="{{ .Site.Params.social.webstudio }}" target="_blank" rel="noopener noreferrer">Bernhard Webstudio ↗</a></li>
@@ -49,7 +49,7 @@
         <div class="footer-col-title">TOPICS // TAXONOMY</div>
         <div class="footer-chips">
           {{ range first 8 .Site.Taxonomies.categories.ByCount }}
-          <a href="{{ printf "/blog/%s/categories/%s/" $.Language.Lang (.Name | urlize) }}" class="footer-chip">
+          <a href="{{ printf "categories/%s/" (.Name | urlize) | relLangURL }}" class="footer-chip">
             {{ .Name }}
           </a>
           {{ end }}

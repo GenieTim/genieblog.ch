@@ -4,6 +4,10 @@ date: '2020-06-02 21:12:31'
 author: Tim Bernhard
 slug: barplot-with-broken-axis-in-r
 draft: false
+sketch: chart
+categories:
+  - R
+  - Programming
 translationKey: barplot-with-broken-axis-in-r
 ---
 

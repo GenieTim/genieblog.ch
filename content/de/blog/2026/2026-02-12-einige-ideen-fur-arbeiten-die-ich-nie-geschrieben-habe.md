@@ -4,6 +4,7 @@ date: '2026-02-12 15:15:06'
 author: Tim Bernhard
 slug: einige-ideen-fur-arbeiten-die-ich-nie-geschrieben-habe
 draft: false
+sketch: lightbulb
 translationKey: some-ideas-for-papers-i-never-wrote
 ---
 

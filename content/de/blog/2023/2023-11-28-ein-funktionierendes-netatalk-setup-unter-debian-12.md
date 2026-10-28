@@ -4,6 +4,9 @@ date: '2023-11-28 07:12:24'
 author: Tim Bernhard
 slug: ein-funktionierendes-netatalk-setup-unter-debian-12
 draft: false
+categories:
+  - Debian
+  - Server
 translationKey: a-working-netatalk-setup-on-debian-12
 ---
 

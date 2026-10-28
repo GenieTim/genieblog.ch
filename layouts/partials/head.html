@@ -45,17 +45,19 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Stylesheet -->
-{{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint "sha384" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
 
 <!-- Prevent FOUC with instant theme application -->
 <script>
   (function() {
     var params = new URLSearchParams(window.location.search);
     var urlTheme = params.get('theme');
+    var validTheme = (urlTheme === 'dark' || urlTheme === 'light') ? urlTheme : null;
     var stored = localStorage.getItem('theme');
-    var theme = urlTheme || stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    if (urlTheme) localStorage.setItem('theme', urlTheme);
+    var validStored = (stored === 'dark' || stored === 'light') ? stored : null;
+    var theme = validTheme || validStored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (validTheme) localStorage.setItem('theme', validTheme);
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>

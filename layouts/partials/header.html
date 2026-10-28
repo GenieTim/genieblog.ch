@@ -22,7 +22,7 @@
     <!-- Navigation -->
     <div class="nav-actions">
       <nav class="main-nav" id="main-nav" role="navigation" aria-label="Main Navigation">
-        {{ $blogUrl := printf "/blog/%s/" .Language.Lang }}
+        {{ $blogUrl := "blog/" | relLangURL }}
         {{ $aboutUrl := printf "%s#about" ("/" | relLangURL) }}
         {{ $imprintUrl := printf "/pages/%s/imprint/" .Language.Lang }}
 

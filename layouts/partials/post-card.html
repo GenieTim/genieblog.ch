@@ -32,7 +32,7 @@
       <div>
         {{ with .Params.categories }}
           {{ $firstCat := index . 0 }}
-          <a href="{{ printf "/blog/%s/categories/%s/" $.Language.Lang ($firstCat | urlize) }}" class="category-pill">
+          <a href="{{ printf "categories/%s/" ($firstCat | urlize) | relLangURL }}" class="category-pill">
             {{ $firstCat }}
           </a>
         {{ end }}

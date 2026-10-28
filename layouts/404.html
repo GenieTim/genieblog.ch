@@ -15,11 +15,11 @@
       {{ end }}
     </p>
     <div style="display: flex; justify-content: center; gap: 1rem;">
-      <a href="{{ "/" | relLangURL }}" class="btn-primary">
-        {{ if eq .Language.Lang "de" }}Zur Startseite{{ else }}Return Home{{ end }}
+      <a href="{{ "/" | relLangURL }}" class="btn-flow-primary">
+        <span>{{ if eq .Language.Lang "de" }}Zur Startseite{{ else }}Return Home{{ end }}</span>
       </a>
-      <a href="{{ printf "/blog/%s/" .Language.Lang }}" class="btn-secondary">
-        {{ if eq .Language.Lang "de" }}Zum Blog{{ else }}Explore Blog{{ end }}
+      <a href="{{ "blog/" | relLangURL }}" class="btn-flow-secondary">
+        <span>{{ if eq .Language.Lang "de" }}Zum Blog{{ else }}Explore Blog{{ end }}</span>
       </a>
     </div>
   </div>

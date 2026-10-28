@@ -5,6 +5,8 @@
 </head>
 <body>
   <div id="reading-progress" aria-hidden="true"></div>
+  <!-- Canvas for the Playful Flow Line -->
+  <canvas id="flow-line-canvas" class="flow-line-canvas" aria-hidden="true"></canvas>
 
   {{ partial "header.html" . }}
 
@@ -12,11 +14,12 @@
     {{ block "main" . }}{{ end }}
   </main>
 
-  {{ partial "footer.html" . }}
+  {{ partialCached "footer.html" . .Language.Lang }}
 
-  {{ partial "search-modal.html" . }}
+  {{ partialCached "search-modal.html" . .Language.Lang }}
 
-  {{ $js := resources.Get "js/main.js" | resources.Minify | resources.Fingerprint }}
-  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+  {{ $opts := dict "target" "es2020" "minify" hugo.IsProduction }}
+  {{ $js := resources.Get "js/main.js" | js.Build $opts | resources.Fingerprint "sha384" }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
 </body>
 </html>

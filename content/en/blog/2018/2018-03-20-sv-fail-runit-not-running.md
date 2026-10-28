@@ -4,6 +4,9 @@ date: '2018-03-20 14:00:33+00:00'
 author: Tim Bernhard
 slug: sv-fail-runit-not-running
 draft: false
+categories:
+  - Tutorial
+  - Linux
 translationKey: 2018-03-20-sv-fail-runit-not-running
 aliases:
   - /sv-fail-runit-not-running/

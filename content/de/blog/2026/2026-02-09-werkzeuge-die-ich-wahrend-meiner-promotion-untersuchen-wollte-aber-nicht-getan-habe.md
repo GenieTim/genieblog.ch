@@ -4,6 +4,7 @@ date: '2026-02-09 13:39:45'
 author: Tim Bernhard
 slug: werkzeuge-die-ich-wahrend-meiner-promotion-untersuchen-wollte-aber-nicht-getan-habe
 draft: false
+sketch: polymer
 categories:
   - Studium
   - Tools

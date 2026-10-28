@@ -1,29 +1,28 @@
 {{ define "main" }}
 
-<!-- Hero Section: The Computational Matter Monolith (Inspiration: Z3slYfqL) -->
-<section class="hero-monolith">
+<!-- Spacious Hero Section -->
+<section class="hero-flow">
   <div class="container">
-    <!-- Headline -->
-    <div class="hero-monolith-header">
-      <h1 class="hero-monolith-title">
+    <div class="hero-flow-header">
+      <h1 class="hero-flow-title hero-monolith-title">
         <span class="hero-title-top">{{ i18n "hero_title_line1" }}</span>
         <span class="hero-title-bottom">{{ i18n "hero_title_line2" }}</span>
       </h1>
-      <p class="hero-monolith-lead">
+      <p class="hero-flow-lead">
         {{ i18n "hero_subtitle" | safeHTML }}
       </p>
     </div>
 
     <!-- Hero Actions -->
     <div class="hero-monolith-actions">
-      <a href="{{ printf "/blog/%s/" .Language.Lang }}" class="btn-monolith-primary">
+      <a href="{{ "blog/" | relLangURL }}" class="btn-flow-primary">
         <span>{{ i18n "hero_btn_blog" }}</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
       </a>
-      <a href="#about" class="btn-monolith-secondary">
+      <a href="#about" class="btn-flow-secondary">
         <span>{{ i18n "hero_btn_about" }}</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -31,86 +30,50 @@
         </svg>
       </a>
     </div>
+  </div>
+</section>
 
-    <!-- Interactive Kinetic Lattice Canvas Stage -->
-    <div class="lattice-stage-container">
-      <div class="lattice-canvas-frame">
-        <canvas id="lattice-canvas" class="lattice-canvas" aria-label="Interactive Molecular-Algorithmic Lattice Field"></canvas>
-      </div>
+<!-- Featured Flow Posts (Spacious post entries with continuous playful sketches & line animation) -->
+<section class="flow-posts-section">
+  <div class="container">
+    {{ $allPosts := where .Site.RegularPages "Section" "blog" }}
+    {{ $topPosts := first 6 $allPosts }}
+
+    <div class="flow-section-header">
+      <span class="section-kicker">{{ if eq .Language.Lang "de" }}AKTUELLE ARTIKEL{{ else }}FEATURED DISPATCHES{{ end }}</span>
+      <h2 class="flow-section-title">{{ i18n "latest_posts" }}</h2>
     </div>
 
-    <!-- 3 Operational Specifications (The Monolith Specs) -->
-    <div class="monolith-specs-grid" id="dossier">
-      <!-- Spec 01 -->
-      <div class="spec-card">
-        <div class="spec-header">
-          <span class="spec-index">{{ i18n "spec_1_label" }}</span>
-          <div class="spec-icon-box amber">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"></polygon>
-              <line x1="12" y1="22" x2="12" y2="12"></line>
-              <line x1="2" y1="8.5" x2="12" y2="12"></line>
-              <line x1="22" y1="8.5" x2="12" y2="12"></line>
-              <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
-            </svg>
-          </div>
-        </div>
-        <h3 class="spec-title">{{ i18n "spec_1_title" }}</h3>
-        <p class="spec-desc">{{ i18n "spec_1_desc" }}</p>
-        <div class="spec-tags">
-          <span class="spec-tag">MICROSTRUCTURES</span>
-          <span class="spec-tag">CONTINUUM</span>
-          <span class="spec-tag">ETH DR. SC.</span>
-        </div>
-      </div>
+    <!-- Clearing: Lots of space before the first post -->
+    <div class="line-clearing line-clearing-hero" id="clearing-hero" aria-hidden="true"></div>
 
-      <!-- Spec 02 -->
-      <div class="spec-card">
-        <div class="spec-header">
-          <span class="spec-index">{{ i18n "spec_2_label" }}</span>
-          <div class="spec-icon-box cyan">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-              <polyline points="7 8 10 10 7 12"></polyline>
-              <line x1="13" y1="12" x2="17" y2="12"></line>
-            </svg>
-          </div>
-        </div>
-        <h3 class="spec-title">{{ i18n "spec_2_title" }}</h3>
-        <p class="spec-desc">{{ i18n "spec_2_desc" }}</p>
-        <div class="spec-tags">
-          <span class="spec-tag">NUMERICAL HPC</span>
-          <span class="spec-tag">PYTHON &amp; LATEX</span>
-          <span class="spec-tag">ETH MSC</span>
-        </div>
-      </div>
+    <div class="flow-posts-list">
+      {{ range $index, $p := $topPosts }}
+        {{ if and (gt $index 0) (eq (mod $index 2) 0) }}
+          <!-- Clearing / Pause: Content halts to let the playful line move across without obstruction! -->
+          <div class="line-clearing line-clearing-mid" id="clearing-{{ $index }}" aria-hidden="true"></div>
+        {{ end }}
 
-      <!-- Spec 03 -->
-      <div class="spec-card">
-        <div class="spec-header">
-          <span class="spec-index">{{ i18n "spec_3_label" }}</span>
-          <div class="spec-icon-box emerald">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
-            </svg>
-          </div>
-        </div>
-        <h3 class="spec-title">{{ i18n "spec_3_title" }}</h3>
-        <p class="spec-desc">{{ i18n "spec_3_desc" }}</p>
-        <div class="spec-tags">
-          <span class="spec-tag">HUGO SSG</span>
-          <span class="spec-tag">OPEN SOURCE</span>
-          <span class="spec-tag">EST. 2013</span>
-        </div>
-      </div>
+        {{ partial "flow-post.html" (dict "p" $p "index" $index) }}
+      {{ end }}
+    </div>
+
+    <!-- Archive Navigation Link -->
+    <div class="flow-archive-bar">
+      <a href="{{ "blog/" | relLangURL }}" class="btn-flow-archive">
+        <span>{{ i18n "view_all_posts" }}</span>
+        <span class="count-pill">[{{ len $allPosts }}]</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- Author Dossier & About Section -->
-<section class="dossier-section" id="about">
+<section class="dossier-section flow-about-section" id="about">
   <div class="container-narrow">
     <div class="dossier-panel">
       <div class="dossier-profile">
@@ -159,88 +122,9 @@
   </div>
 </section>
 
-<!-- Dispatches & Publications -->
-<section class="dispatches-section">
+<!-- Category Matrix (Clean, spacious) -->
+<section class="category-matrix-section">
   <div class="container">
-    {{ $allPosts := where .Site.RegularPages "Section" "blog" }}
-    {{ $featured := where $allPosts "Params.featured" true }}
-
-    <!-- Section Header with Count -->
-    <div class="dispatches-header">
-      <div>
-        <span class="section-kicker">{{ if eq .Language.Lang "de" }}ARCHIV &amp; ANALYSEN{{ else }}ARCHIVE &amp; ANALYSES{{ end }}</span>
-        <h2 class="dispatches-title">{{ i18n "latest_posts" }}</h2>
-      </div>
-      <a href="{{ printf "/blog/%s/" .Language.Lang }}" class="dispatches-archive-link">
-        <span>{{ i18n "view_all_posts" }}</span>
-        <span class="count-pill">[{{ len $allPosts }}]</span>
-      </a>
-    </div>
-
-    {{ if gt (len $featured) 0 }}
-      {{ $topFeatured := index $featured 0 }}
-      <!-- Lead Dispatch -->
-      <article class="lead-dispatch-card">
-        <div class="lead-dispatch-grid">
-          {{ with $topFeatured.Params.cover_image }}
-            <div class="lead-dispatch-cover">
-              {{ $src := . }}
-              {{ if not (or (hasPrefix . "http") (hasPrefix . "/")) }}
-                {{ $src = printf "/assets/images/%s" . }}
-              {{ end }}
-              <img src="{{ $src }}" alt="{{ $topFeatured.Title }}" loading="lazy">
-            </div>
-          {{ else }}
-            <div class="lead-dispatch-cover fallback">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-amber)" stroke-width="1.7">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-            </div>
-          {{ end }}
-
-          <div class="lead-dispatch-body">
-            <div class="lead-dispatch-meta">
-              <span class="lead-tag">FEATURED DISPATCH</span>
-              <span class="meta-dot">•</span>
-              <time datetime="{{ $topFeatured.Date.Format "2006-01-02" }}">{{ $topFeatured.Date.Format "2006.01.02" }}</time>
-              <span class="meta-dot">•</span>
-              <span>{{ $topFeatured.ReadingTime }} {{ i18n "read_time" }}</span>
-            </div>
-
-            <h3 class="lead-dispatch-title">
-              <a href="{{ $topFeatured.RelPermalink }}">{{ $topFeatured.Title }}</a>
-            </h3>
-
-            <p class="lead-dispatch-summary">
-              {{ with $topFeatured.Description }}
-                {{ . }}
-              {{ else }}
-                {{ $topFeatured.Summary | plainify | truncate 190 }}
-              {{ end }}
-            </p>
-
-            <div class="lead-dispatch-action">
-              <a href="{{ $topFeatured.RelPermalink }}" class="btn-monolith-primary small">
-                <span>{{ i18n "read_more" }} →</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </article>
-    {{ end }}
-
-    <!-- Dispatches Stream Grid -->
-    <div class="posts-grid">
-      {{ range first 6 $allPosts }}
-        {{ partial "post-card.html" . }}
-      {{ end }}
-    </div>
-
-    <!-- Category Matrix -->
     <div class="category-matrix-panel">
       <div class="matrix-header">
         <span class="matrix-kicker">{{ if eq .Language.Lang "de" }}THEMENGEBIETE{{ else }}INDEXED TOPICS{{ end }}</span>
@@ -248,7 +132,7 @@
       </div>
       <div class="matrix-chips">
         {{ range .Site.Taxonomies.categories.ByCount }}
-          <a href="{{ printf "/blog/%s/categories/%s/" $.Language.Lang (.Name | urlize) }}" class="matrix-chip">
+          <a href="{{ printf "categories/%s/" (.Name | urlize) | relLangURL }}" class="matrix-chip">
             <span class="chip-name">{{ .Name }}</span>
             <span class="chip-count">{{ .Count }}</span>
           </a>

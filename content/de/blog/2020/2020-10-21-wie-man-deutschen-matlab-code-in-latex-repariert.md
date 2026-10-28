@@ -4,6 +4,9 @@ date: '2020-10-21 10:02:06'
 author: Tim Bernhard
 slug: wie-man-deutschen-matlab-code-in-latex-repariert
 draft: false
+categories:
+  - LaTeX
+  - Code
 translationKey: how-to-fix-german-matlab-code-in-latex
 ---
 

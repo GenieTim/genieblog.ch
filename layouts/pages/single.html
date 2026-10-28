@@ -1,7 +1,21 @@
 {{ define "main" }}
 
-<article class="container-narrow" style="padding: 3.5rem 1.5rem;">
+{{ $sketchType := partial "resolve-sketch.html" . }}
+{{ $isSvgUrl := or (hasSuffix $sketchType ".svg") (hasPrefix $sketchType "http") (hasPrefix $sketchType "/") }}
+
+<article class="container-narrow page-flow-article" style="padding: 3.5rem 1.5rem;" data-sketch="{{ $sketchType }}">
   <header style="margin-bottom: 2.5rem; text-align: center;">
+    {{ $baseName := "" }}
+    {{ with .File }}{{ $baseName = .ContentBaseName }}{{ end }}
+    {{ if and (ne .Slug "about") (ne $baseName "about") }}
+    <div class="page-sketch-stage flow-sketch-stage"
+         id="page-sketch-stage"
+         data-sketch-type="{{ $sketchType }}"
+         {{ if $isSvgUrl }}data-sketch-url="{{ $sketchType }}"{{ end }}
+         style="max-width: 320px; height: 160px; min-height: 160px; margin: 0 auto 1.5rem auto;">
+      <div class="flow-sketch-stage-inner" aria-hidden="true"></div>
+    </div>
+    {{ end }}
     <h1 style="font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 0.5rem;">
       {{ .Title }}
     </h1>

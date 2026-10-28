@@ -1,32 +1,95 @@
 {{ define "main" }}
 
-<section style="padding: 3.5rem 0;">
+{{ $termName := .Data.Term }}
+{{ $sketchType := partial "resolve-sketch.html" (dict "term" $termName "p" .) }}
+{{ $isSvgUrl := or (hasSuffix $sketchType ".svg") (hasPrefix $sketchType "http") (hasPrefix $sketchType "/") }}
+{{ $coverImage := .Params.cover_image | default .Params.image }}
+
+<!-- Spacious Category Flow Hero Section -->
+<section class="blog-flow-hero category-flow-hero">
   <div class="container">
-    <div style="margin-bottom: 2.5rem; text-align: center;">
-      <div style="margin-bottom: 0.5rem;">
-        <span class="category-pill" style="font-size: 0.85rem; padding: 0.3rem 0.9rem;">
-          {{ i18n "categories" }}
-        </span>
+    <div class="category-flow-grid">
+      <!-- Category Info / Title Header -->
+      <div class="category-flow-header">
+        <span class="section-kicker">{{ if eq .Language.Lang "de" }}KATEGORIE &amp; THEMA{{ else }}CATEGORY &amp; TOPIC{{ end }}</span>
+        <h1 class="blog-flow-title category-flow-title">
+          {{ .Title }}
+        </h1>
+        <p class="blog-flow-lead category-flow-lead">
+          {{ if eq .Language.Lang "de" }}
+            {{ len .Pages }} {{ if eq (len .Pages) 1 }}Beitrag in diesem Themenbereich.{{ else }}Beiträge in diesem Themenbereich.{{ end }}
+          {{ else }}
+            {{ len .Pages }} {{ if eq (len .Pages) 1 }}article in this topic collection.{{ else }}articles in this topic collection.{{ end }}
+          {{ end }}
+        </p>
       </div>
-      <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 0.75rem;">
-        {{ .Title }}
-      </h1>
-      <p style="color: var(--text-muted); font-size: 1.05rem;">
-        {{ len .Pages }} {{ if eq (len .Pages) 1 }}article{{ else }}articles{{ end }}
-      </p>
+
+      <!-- Top Image or Featured Sketch Stage for the Category Title -->
+      <div class="category-flow-visual">
+        <div class="flow-sketch-stage category-sketch-stage" id="category-sketch-stage"
+             data-sketch-type="{{ $sketchType }}"
+             {{ if $isSvgUrl }}data-sketch-url="{{ $sketchType }}"{{ end }}
+             {{ with .Params.sketch_path }}data-sketch-path="{{ . }}"{{ end }}>
+          {{ with $coverImage }}
+            {{ $src := . }}
+            {{ if not (or (hasPrefix . "http") (hasPrefix . "/")) }}
+              {{ $src = printf "/assets/images/%s" . }}
+            {{ end }}
+            <div class="flow-image-card category-image-card" id="category-image-card">
+              <img src="{{ $src }}" alt="{{ $.Title }}" loading="eager">
+            </div>
+          {{ else }}
+            <div class="flow-sketch-stage-inner" aria-hidden="true"></div>
+          {{ end }}
+        </div>
+      </div>
     </div>
 
-    <div class="posts-grid">
-      {{ range .Pages }}
-        {{ partial "post-card.html" . }}
+    <!-- Category Filter Chips -->
+    <div class="blog-category-filter-bar">
+      <a href="{{ "blog/" | relLangURL }}" class="category-pill">
+        {{ i18n "all_categories" }}
+      </a>
+      {{ $currentTermSlug := $termName | urlize }}
+      {{ range first 12 .Site.Taxonomies.categories.ByCount }}
+        {{ $termSlug := .Name | urlize }}
+        <a href="{{ printf "categories/%s/" $termSlug | relLangURL }}"
+           class="category-pill {{ if eq $termSlug $currentTermSlug }}active{{ end }}"
+           {{ if eq $termSlug $currentTermSlug }}aria-current="page"{{ end }}>
+          {{ .Name }} ({{ .Count }})
+        </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- Flow Posts Section with generous space & continuous sketches -->
+<section class="flow-posts-section">
+  <div class="container">
+    <!-- Clearing: Breathing room before the first post -->
+    <div class="line-clearing line-clearing-hero" id="clearing-hero" aria-hidden="true"></div>
+
+    {{ $paginator := .Paginate .Pages 8 }}
+    <div class="flow-posts-list">
+      {{ range $index, $p := $paginator.Pages }}
+        {{ if and (gt $index 0) (eq (mod $index 2) 0) }}
+          <!-- Clearing / Pause: Content halts to let the playful line move across without obstruction! -->
+          <div class="line-clearing line-clearing-mid" id="clearing-{{ $index }}" aria-hidden="true"></div>
+        {{ end }}
+
+        {{ partial "flow-post.html" (dict "p" $p "index" $index "categorySketch" $sketchType) }}
       {{ end }}
     </div>
 
-    <div style="text-align: center; margin-top: 2rem;">
-      <a href="{{ printf "/blog/%s/" .Language.Lang }}" class="btn-secondary">
-        ← {{ i18n "view_all_posts" }}
+    {{ partial "pagination.html" $paginator }}
+
+    <!-- Bottom Actions: Back to all articles -->
+    <div class="flow-archive-bar">
+      <a href="{{ "blog/" | relLangURL }}" class="btn-flow-archive">
+        <span>← {{ i18n "view_all_posts" }}</span>
       </a>
     </div>
+
   </div>
 </section>
 

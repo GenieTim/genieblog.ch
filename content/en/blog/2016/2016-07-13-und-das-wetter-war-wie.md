@@ -7,6 +7,7 @@ draft: false
 categories:
   - Language Exchange
   - Moscow
+cover_image: 2016/moscow_summer.jpg
 translationKey: 2016-07-13-und-das-wetter-war-wie
 aliases:
   - /und-das-wetter-war-wie/
