@@ -20,6 +20,8 @@ translations:
 
 Dies ist ein weiterer der "Notizen für mein zukünftiges Ich"-Posts.
 
+> **Update (Dezember 2026):** Da Apple AFP bzw. `netatalk` in neueren macOS-Versionen entfernt hat, bin ich unter Debian 13 wieder auf SMB3 umgestiegen – siehe [Time Machine mit Samba (SMB3) unter Debian 13](https://www.genieblog.ch/blog/de/2026/time-machine-mit-samba-unter-debian-13).
+
 Dieses Wochenende habe ich (abgesehen vom Backen von Weihnachtsplätzchen) Zeit investiert, um meinen Backup-Server von Samba auf Netatalk zu migrieren. Ich hatte besondere Probleme mit der Einrichtung der Konfiguration, so dass die Anmeldung vom Mac aus funktionierte.
 
 Am Ende habe ich die folgenden zwei Schlüsselzutaten gefunden:
