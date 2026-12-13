@@ -3,12 +3,26 @@
     <title>genieblog.ch</title>
     <link href="https://genietim.github.io/genieblog.ch/" />
     <link type="application/atom+xml" rel="self" href="https://genietim.github.io/genieblog.ch/blog/en/feed.en.atom" />
-    <updated>2026-03-20T05:54:32+00:00</updated>
+    <updated>2026-12-13T13:38:37+00:00</updated>
     <id>https://genietim.github.io/genieblog.ch/blog/en/feed.en.atom</id>
     <author>
         <name>Tim Bernhard</name>
     </author>
                 <entry>
+    <id>https://genietim.github.io/genieblog.ch/blog/en/2026/time-machine-with-samba-on-debian-13</id>
+    <link type="text/html" rel="alternate" href="https://genietim.github.io/genieblog.ch/blog/en/2026/time-machine-with-samba-on-debian-13" />
+    <title>Time Machine with Samba (SMB3) on Debian 13</title>
+    <published>2026-12-04T07:02:24+00:00</published>
+    <updated>2026-12-04T07:02:24+00:00</updated>
+    <author>
+        <name>Tim Bernhard &amp; Antigravity</name>
+    </author>
+    <summary type="html">This is another one of the &quot;notes for my future self&quot; posts – this time written after replacing the main drive of my home server and upgrading to Debian 13 (Trixie), set up and debugged together with Antigravity.
+
+Now that Apple has finally deprecated......</summary>
+    
+</entry>
+            <entry>
     <id>https://genietim.github.io/genieblog.ch/blog/en/2026/some-ideas-for-papers-i-never-wrote</id>
     <link type="text/html" rel="alternate" href="https://genietim.github.io/genieblog.ch/blog/en/2026/some-ideas-for-papers-i-never-wrote" />
     <title>Some ideas for papers I never wrote</title>
@@ -94,7 +108,8 @@ molecular dynamics (MD) simulations......</summary>
     </author>
     <summary type="html">This is one more of the &quot;notes for my future self&quot; posts.
 
-This weekend, I invested time (apart from baking christmas cookies) to migrate my backup server away from Samba to Netatalk. I had particular problems with the setup of the configuration such......</summary>
+
+  Update (December 2026): Since Apple has deprecated and removed AFP (&lt;code&gt;netatalk&lt;/code&gt;) in newer macOS versions, I switched back to SMB3 on Debian 13 – see Time Machine with Samba (SMB3)......</summary>
     
 </entry>
             <entry>

@@ -3,12 +3,26 @@
     <title>genieblog.ch</title>
     <link href="https://genietim.github.io/genieblog.ch/" />
     <link type="application/atom+xml" rel="self" href="https://genietim.github.io/genieblog.ch/blog/de/feed.de.atom" />
-    <updated>2026-03-20T05:54:32+00:00</updated>
+    <updated>2026-12-13T13:38:37+00:00</updated>
     <id>https://genietim.github.io/genieblog.ch/blog/de/feed.de.atom</id>
     <author>
         <name>Tim Bernhard</name>
     </author>
                 <entry>
+    <id>https://genietim.github.io/genieblog.ch/blog/de/2026/time-machine-mit-samba-unter-debian-13</id>
+    <link type="text/html" rel="alternate" href="https://genietim.github.io/genieblog.ch/blog/de/2026/time-machine-mit-samba-unter-debian-13" />
+    <title>Time Machine mit Samba (SMB3) unter Debian 13</title>
+    <published>2026-12-04T07:02:24+00:00</published>
+    <updated>2026-12-04T07:02:24+00:00</updated>
+    <author>
+        <name>Tim Bernhard &amp; Antigravity</name>
+    </author>
+    <summary type="html">Dies ist ein weiterer der „Notizen für mein zukünftiges Ich“-Posts – diesmal entstanden nach dem Tausch der Hauptfestplatte meines Heimservers und dem Umstieg auf Debian 13 (Trixie), gemeinsam eingerichtet und debuggt mit Antigravity.
+
+Nachdem......</summary>
+    
+</entry>
+            <entry>
     <id>https://genietim.github.io/genieblog.ch/blog/de/2026/einige-ideen-fur-arbeiten-die-ich-nie-geschrieben-habe</id>
     <link type="text/html" rel="alternate" href="https://genietim.github.io/genieblog.ch/blog/de/2026/einige-ideen-fur-arbeiten-die-ich-nie-geschrieben-habe" />
     <title>Einige Ideen für Arbeiten, die ich nie geschrieben habe</title>
@@ -121,7 +135,8 @@ Die......</summary>
     </author>
     <summary type="html">Dies ist ein weiterer der &quot;Notizen für mein zukünftiges Ich&quot;-Posts.
 
-Dieses Wochenende habe ich (abgesehen vom Backen von Weihnachtsplätzchen) Zeit investiert, um meinen Backup-Server von Samba auf Netatalk zu migrieren. Ich hatte besondere Probleme......</summary>
+
+  Update (Dezember 2026): Da Apple AFP bzw. &lt;code&gt;netatalk&lt;/code&gt; in neueren macOS-Versionen entfernt hat, bin ich unter Debian 13 wieder auf SMB3 umgestiegen – siehe Time Machine......</summary>
     
 </entry>
             <entry>
