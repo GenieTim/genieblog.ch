@@ -1,0 +1,103 @@
+{{/* Partial: resolve-sketch.html
+     Accepts either a Page context or a dict with { p: Page, index: number } or { term: string }
+     Returns the deterministic sketch name according to the 3-Tier Resolution Architecture.
+*/}}
+{{ $p := . }}
+{{ $index := 0 }}
+{{ if reflect.IsMap . }}
+  {{ if isset . "p" }}{{ $p = .p }}{{ end }}
+  {{ if isset . "index" }}{{ $index = .index }}{{ end }}
+{{ end }}
+
+{{ $sketchType := "" }}
+
+{{/* Tier 1: Explicit Front Matter Metadata */}}
+{{ if $p }}
+  {{ with $p.Params }}
+    {{ with .sketch }}
+      {{ $sketchType = . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* Tier 2: Category / Topic Mapping */}}
+{{ if not $sketchType }}
+  {{ $cats := slice }}
+  {{ if $p }}
+    {{ with $p.Params }}
+      {{ with .categories }}
+        {{ $cats = . }}
+      {{ end }}
+    {{ end }}
+    {{ if not $cats }}
+      {{ with $p.Data }}
+        {{ with .Term }}
+          {{ $cats = slice . }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ else if and (reflect.IsMap .) (isset . "term") }}
+    {{ $cats = slice .term }}
+  {{ end }}
+
+  {{ range $cats }}
+    {{ if not $sketchType }}
+      {{ $cat := . | lower }}
+      {{ if or (eq $cat "polymer") (eq $cat "chemistry") (eq $cat "chemie") (eq $cat "materials") (eq $cat "lammps") (eq $cat "macromolecule") }}
+        {{ $sketchType = "polymer" }}
+      {{ else if or (eq $cat "barplot") (eq $cat "r") (eq $cat "excel") (eq $cat "statistics") (eq $cat "statistik") (eq $cat "presentation") (eq $cat "präsentation") (eq $cat "powerpoint") (eq $cat "indesign") (eq $cat "format") }}
+        {{ $sketchType = "chart" }}
+      {{ else if or (eq $cat "mathematik") (eq $cat "mathematics") (eq $cat "math") (eq $cat "logarithmus") (eq $cat "taschenrechner") (eq $cat "calculator") (eq $cat "ueberschlagsrechnung") (eq $cat "back-of-the-envelope calculation") }}
+        {{ $sketchType = "calculator" }}
+      {{ else if or (eq $cat "tools") (eq $cat "werkzeuge") (eq $cat "config") (eq $cat "settings") (eq $cat "setup") (eq $cat "app") }}
+        {{ $sketchType = "gear" }}
+      {{ else if or (eq $cat "security") (eq $cat "sicherheit") (eq $cat "vulnerability") (eq $cat "privacy") (eq $cat "exploit") (eq $cat "conspiracy") (eq $cat "verschwoerung") (eq $cat "hope") (eq $cat "hoffnung") (eq $cat "imprint") (eq $cat "impressum") (eq $cat "legal") }}
+        {{ $sketchType = "shield" }}
+      {{ else if or (eq $cat "natur") (eq $cat "nature") (eq $cat "garten") (eq $cat "garden") (eq $cat "balkon") (eq $cat "balcon") (eq $cat "pflanzen") }}
+        {{ $sketchType = "garden" }}
+      {{ else if or (eq $cat "welcome") (eq $cat "willkommen") (eq $cat "hello world") (eq $cat "hallo welt") (eq $cat "food") (eq $cat "essen") (eq $cat "quote") (eq $cat "note") (eq $cat "genieblog") (eq $cat "tim bernhard") (eq $cat "about") (eq $cat "ueber mich") }}
+        {{ $sketchType = "coffee" }}
+      {{ else if or (eq $cat "server") (eq $cat "cubietruck") (eq $cat "lubuntu") (eq $cat "linux") (eq $cat "debian") (eq $cat "os") (eq $cat "betriebssystem") (eq $cat "netatalk") (eq $cat "nand") (eq $cat "joomla") (eq $cat "wordpress") (eq $cat "pipefy") (eq $cat "elasticsearch") (eq $cat "elastica") }}
+        {{ $sketchType = "server" }}
+      {{ else if or (eq $cat "computer") (eq $cat "hardware") (eq $cat "windows") }}
+        {{ $sketchType = "chip" }}
+      {{ else if or (eq $cat "browser") (eq $cat "website") (eq $cat "webstudio") (eq $cat "web") (eq $cat "html5") (eq $cat "css") (eq $cat "reading mode") (eq $cat "lesemodus") }}
+        {{ $sketchType = "browser" }}
+      {{ else if or (eq $cat "latex") (eq $cat "studium") (eq $cat "studies") (eq $cat "thesis") (eq $cat "phd") (eq $cat "typography") (eq $cat "writing") (eq $cat "dissertation") (eq $cat "office") }}
+        {{ $sketchType = "latex" }}
+      {{ else if or (eq $cat "software") (eq $cat "programming") (eq $cat "code") (eq $cat "programmierung") (eq $cat "javascript") (eq $cat "php") (eq $cat "java") (eq $cat "python") (eq $cat "c#") (eq $cat "c++") (eq $cat "svelte") (eq $cat "symfony") (eq $cat "libgdx") (eq $cat "angular") (eq $cat "svg") (eq $cat "image") }}
+        {{ $sketchType = "code" }}
+      {{ else if or (eq $cat "tutorial") (eq $cat "guide") (eq $cat "cli") (eq $cat "bash") (eq $cat "shell") (eq $cat "ssh") (eq $cat "runit") }}
+        {{ $sketchType = "terminal" }}
+      {{ else if or (eq $cat "ideas") (eq $cat "thoughts") (eq $cat "idea") (eq $cat "idee") (eq $cat "research") (eq $cat "paper") (eq $cat "brainstorm") }}
+        {{ $sketchType = "lightbulb" }}
+      {{ else if or (eq $cat "cortana vs. siri") (eq $cat "cortana") (eq $cat "siri") (eq $cat "windows phone") (eq $cat "ios") (eq $cat "android") (eq $cat "mobile") }}
+        {{ $sketchType = "mobile" }}
+      {{ else if or (eq $cat "sprachaufenthalt") (eq $cat "language exchange") (eq $cat "moskau") (eq $cat "moscow") (eq $cat "st. petersburg") (eq $cat "travel") (eq $cat "languages") (eq $cat "reisen") }}
+        {{ $sketchType = "globe" }}
+      {{ else if or (eq $cat "science") (eq $cat "quantum") (eq $cat "simulation") (eq $cat "physics") }}
+        {{ $sketchType = "atom" }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* Tier 3: Neutral Geometric Default Fallbacks (circle / square only!) */}}
+{{ if not $sketchType }}
+  {{ if and $p $p.Title }}
+    {{ $len := len $p.Title }}
+    {{ if eq (mod $len 2) 0 }}
+      {{ $sketchType = "circle" }}
+    {{ else }}
+      {{ $sketchType = "square" }}
+    {{ end }}
+  {{ else }}
+    {{ if eq (mod $index 2) 0 }}
+      {{ $sketchType = "circle" }}
+    {{ else }}
+      {{ $sketchType = "square" }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ return $sketchType }}

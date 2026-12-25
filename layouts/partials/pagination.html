@@ -1,0 +1,29 @@
+{{/* Pagination Partial: reusable accessible Hugo pager */}}
+{{ $paginator := . }}
+{{ if gt $paginator.TotalPages 1 }}
+<nav class="flow-pagination" aria-label="Pagination">
+  {{ if $paginator.HasPrev }}
+  <a href="{{ $paginator.Prev.URL }}" class="btn-flow-page-nav" aria-label="Previous Page">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </a>
+  {{ end }}
+
+  {{ range $paginator.Pagers }}
+  <a href="{{ .URL }}"
+     class="btn-flow-page {{ if eq . $paginator }}active{{ end }}"
+     {{ if eq . $paginator }}aria-current="page"{{ end }}>
+    {{ .PageNumber }}
+  </a>
+  {{ end }}
+
+  {{ if $paginator.HasNext }}
+  <a href="{{ $paginator.Next.URL }}" class="btn-flow-page-nav" aria-label="Next Page">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </a>
+  {{ end }}
+</nav>
+{{ end }}

@@ -31,10 +31,7 @@
              {{ if $isSvgUrl }}data-sketch-url="{{ $sketchType }}"{{ end }}
              {{ with .Params.sketch_path }}data-sketch-path="{{ . }}"{{ end }}>
           {{ with $coverImage }}
-            {{ $src := . }}
-            {{ if not (or (hasPrefix . "http") (hasPrefix . "/")) }}
-              {{ $src = printf "/assets/images/%s" . }}
-            {{ end }}
+            {{ $src := partial "image-url.html" . }}
             <div class="flow-image-card category-image-card" id="category-image-card">
               <img src="{{ $src }}" alt="{{ $.Title }}" loading="eager">
             </div>

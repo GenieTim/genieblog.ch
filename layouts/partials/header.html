@@ -3,7 +3,7 @@
 <header class="site-header" role="banner">
   <div class="container header-inner">
     <!-- Brand Logo -->
-    <a href="{{ "/" | relLangURL }}" class="logo-link" title="{{ .Site.Title }} home">
+    <a href="{{ "" | relLangURL }}" class="logo-link" title="{{ .Site.Title }} home">
       <div class="logo-icon-wrapper" aria-hidden="true">
         <!-- Modern Crystallographic Hex Lattice Emblem -->
         <svg class="logo-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
@@ -23,8 +23,8 @@
     <div class="nav-actions">
       <nav class="main-nav" id="main-nav" role="navigation" aria-label="Main Navigation">
         {{ $blogUrl := "blog/" | relLangURL }}
-        {{ $aboutUrl := printf "%s#about" ("/" | relLangURL) }}
-        {{ $imprintUrl := printf "/pages/%s/imprint/" .Language.Lang }}
+        {{ $aboutUrl := printf "%s#about" ("" | relLangURL) }}
+        {{ $imprintUrl := printf "pages/%s/imprint/" .Language.Lang | relURL }}
 
         <a href="{{ $blogUrl }}" class="nav-link {{ if or (eq .Section "blog") (in .RelPermalink "/blog/") }}active{{ end }}">
           {{ i18n "menu_blog" }}

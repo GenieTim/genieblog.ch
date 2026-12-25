@@ -1,10 +1,7 @@
 <article class="post-card">
   {{ with .Params.cover_image }}
   <div class="post-card-cover">
-    {{ $imgSrc := . }}
-    {{ if not (or (hasPrefix . "http") (hasPrefix . "/")) }}
-      {{ $imgSrc = printf "/assets/images/%s" . }}
-    {{ end }}
+    {{ $imgSrc := partial "image-url.html" . }}
     <img src="{{ $imgSrc }}" alt="{{ $.Title }}" class="post-card-img" loading="lazy">
   </div>
   {{ end }}

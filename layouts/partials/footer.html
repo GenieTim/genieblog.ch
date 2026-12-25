@@ -26,7 +26,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.954 4.569c-.885.389-1.83.654-2.825.775 1.014-.611 1.794-1.574 2.163-2.723-.951.555-2.005.959-3.127 1.184-.896-.959-2.173-1.559-3.591-1.559-2.717 0-4.92 2.203-4.92 4.917 0 .39.045.765.127 1.124C7.691 8.094 4.066 6.13 1.64 3.161c-.427.722-.666 1.561-.666 2.475 0 1.71.87 3.213 2.188 4.096-.807-.026-1.566-.248-2.228-.616v.061c0 2.385 1.693 4.374 3.946 4.827-.413.111-.849.171-1.296.171-.314 0-.615-.03-.916-.086.631 1.953 2.445 3.377 4.604 3.417-1.68 1.319-3.809 2.105-6.102 2.105-.39 0-.779-.023-1.17-.067 2.189 1.394 4.768 2.209 7.557 2.209 9.054 0 13.999-7.496 13.999-13.986 0-.209 0-.42-.015-.63.961-.689 1.8-1.56 2.46-2.548l-.047-.02z"/></svg>
           </a>
           {{ end }}
-          <a href="{{ printf "/blog/%s/index.xml" .Language.Lang }}" class="social-icon-link" title="RSS Feed">
+          <a href="{{ "blog/index.xml" | relLangURL }}" class="social-icon-link" title="RSS Feed">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248-1.796 0-3.252-1.454-3.252-3.248 0-1.794 1.456-3.248 3.252-3.248 1.795.001 3.251 1.454 3.251 3.248zm-6.503-12.572v4.811c6.05 0 10.96 4.91 10.96 10.96h4.811c0-8.7-7.071-15.771-15.771-15.771zm0-8.18v4.813c10.563 0 19.138 8.575 19.138 19.138h4.812c0-13.227-10.723-23.951-23.95-23.951z"/></svg>
           </a>
         </div>
@@ -37,10 +37,10 @@
         <div class="footer-col-title">INDEX // DIRECTORY</div>
         <ul class="footer-nav-list">
           <li><a href="{{ "blog/" | relLangURL }}">{{ i18n "menu_blog" }}</a></li>
-          <li><a href="{{ printf "/pages/%s/about/" .Language.Lang }}">{{ i18n "menu_about" }}</a></li>
-          <li><a href="{{ printf "/pages/%s/imprint/" .Language.Lang }}">{{ i18n "menu_imprint" }}</a></li>
+          <li><a href="{{ printf "pages/%s/about/" .Language.Lang | relURL }}">{{ i18n "menu_about" }}</a></li>
+          <li><a href="{{ printf "pages/%s/imprint/" .Language.Lang | relURL }}">{{ i18n "menu_imprint" }}</a></li>
           <li><a href="{{ .Site.Params.social.webstudio }}" target="_blank" rel="noopener noreferrer">Bernhard Webstudio ↗</a></li>
-          <li><a href="{{ printf "/blog/%s/index.xml" .Language.Lang }}">RSS Feed ↗</a></li>
+          <li><a href="{{ "blog/index.xml" | relLangURL }}">RSS Feed ↗</a></li>
         </ul>
       </div>
 
@@ -60,7 +60,7 @@
     <!-- Bottom Telemetry Bar -->
     <div class="footer-bottom-telemetry">
       <div class="telemetry-left">
-        <span>&copy; {{ now.Format "2006" }} <a href="{{ printf "/pages/%s/about/" .Language.Lang }}">Tim Bernhard</a></span>
+        <span>&copy; {{ now.Format "2006" }} <a href="{{ printf "pages/%s/about/" .Language.Lang | relURL }}">Tim Bernhard</a></span>
         <span class="telemetry-sep">•</span>
         <span>ETH Zürich Ph.D.</span>
         <span class="telemetry-sep">•</span>

@@ -111,7 +111,7 @@ body {
   background-color: var(--bg-main);
   color: var(--text-primary);
   transition: background-color var(--transition-normal), color var(--transition-normal);
-  overflow-x: hidden;
+  overflow-x: clip; /* hidden would make body a scroll container and break the sticky header */
   width: 100%;
 }
 
@@ -2245,7 +2245,7 @@ button, input {
 
 .search-dialog-close:hover {
   color: var(--text-primary);
-  background: var(--bg-surface);
+  background: var(--bg-elevated);
 }
 
 .search-results-list {
@@ -2267,7 +2267,7 @@ button, input {
 }
 
 .search-result-item:hover, .search-result-item.selected {
-  background: var(--bg-surface);
+  background: var(--bg-elevated);
 }
 
 .search-result-title {
@@ -2291,7 +2291,7 @@ button, input {
   font-size: 0.78rem;
   color: var(--text-muted);
   border-top: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: var(--bg-elevated);
 }
 
 /* Bernhard Webstudio Inline Links & Scroll Margins */

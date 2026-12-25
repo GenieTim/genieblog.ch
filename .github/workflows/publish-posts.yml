@@ -25,6 +25,24 @@ jobs:
       - name: Build Hugo Site for Production
         run: hugo --minify -d build_production -b https://www.genieblog.ch
 
+      - name: Upload styles (fingerprinted, referenced by the posts)
+        uses: genietim/ftp-action@master
+        with:
+          host: sftp://lx3.hoststar.hosting:5544
+          user: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          localDir: ./build_production/css/
+          remoteDir: "www.genieblog.ch/public_html/css/"
+
+      - name: Upload scripts (fingerprinted, referenced by the posts)
+        uses: genietim/ftp-action@master
+        with:
+          host: sftp://lx3.hoststar.hosting:5544
+          user: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          localDir: ./build_production/js/
+          remoteDir: "www.genieblog.ch/public_html/js/"
+
       - name: Upload posts
         uses: genietim/ftp-action@master
         with:

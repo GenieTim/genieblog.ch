@@ -1,0 +1,68 @@
+{{ $p := .p }}
+{{ $index := .index }}
+{{ $isReverse := eq (mod $index 2) 1 }}
+
+{{ $sketchType := partial "resolve-sketch.html" (dict "p" $p "index" $index) }}
+{{ with .categorySketch }}
+  {{ if and (not $p.Params.sketch) (eq $sketchType .) }}
+    {{ if eq (mod $index 2) 0 }}
+      {{ $sketchType = "circle" }}
+    {{ else }}
+      {{ $sketchType = "square" }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $isSvgUrl := or (hasSuffix $sketchType ".svg") (hasPrefix $sketchType "http") (hasPrefix $sketchType "/") }}
+<article class="flow-post-entry {{ if $isReverse }}flow-post-reverse{{ end }}" id="flow-post-{{ $index }}" data-post-index="{{ $index }}" data-sketch="{{ $sketchType }}">
+  <div class="flow-post-grid">
+    <!-- Sketch or Image Stage -->
+    <div class="flow-sketch-stage" id="sketch-stage-{{ $index }}" 
+         data-sketch-type="{{ $sketchType }}"
+         {{ if $isSvgUrl }}data-sketch-url="{{ $sketchType }}"{{ end }}
+         {{ with $p.Params.sketch_path }}data-sketch-path="{{ . }}"{{ end }}>
+      {{ with $p.Params.cover_image }}
+        {{ $src := partial "image-url.html" . }}
+        <div class="flow-image-card" id="flow-image-{{ $index }}">
+          <img src="{{ $src }}" alt="{{ $p.Title }}" loading="lazy">
+        </div>
+      {{ else }}
+        <div class="flow-sketch-stage-inner" aria-hidden="true"></div>
+      {{ end }}
+    </div>
+
+    <!-- Post Content Body -->
+    <div class="flow-post-body">
+      <div class="flow-post-meta">
+        <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 02, 2006" }}</time>
+        <span class="meta-dot">•</span>
+        <span>{{ $p.ReadingTime }} {{ i18n "read_time" }}</span>
+        {{ with $p.Params.categories }}
+          <span class="meta-dot">•</span>
+          <a href="{{ printf "categories/%s/" ((index . 0) | urlize) | relLangURL }}" class="flow-category-pill">{{ index . 0 }}</a>
+        {{ end }}
+      </div>
+
+      <h3 class="flow-post-title">
+        <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+      </h3>
+
+      <p class="flow-post-summary">
+        {{ with $p.Description }}
+          {{ . }}
+        {{ else }}
+          {{ $p.Summary | plainify | truncate 220 }}
+        {{ end }}
+      </p>
+
+      <div class="flow-post-action">
+        <a href="{{ $p.RelPermalink }}" class="flow-read-more" aria-label="{{ i18n "read_more" }}: {{ $p.Title }}">
+          <span>{{ i18n "read_more" }}</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

@@ -55,7 +55,6 @@ languages:
       page:
         blog: /blog/en/:year/:slug/
         pages: /pages/en/:slug/
-        categories: /blog/en/categories/:slug/
 
   de:
     locale: de
@@ -73,7 +72,6 @@ languages:
       page:
         blog: ../blog/de/:year/:slug/
         pages: ../pages/de/:slug/
-        categories: ../blog/de/categories/:slug/
 
 markup:
   goldmark:

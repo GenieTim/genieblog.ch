@@ -18,7 +18,7 @@
 
     <div class="post-meta-bar">
       <span class="p-author h-card author-chip">
-        <a href="{{ printf "/pages/%s/about/#Tim+Bernhard" .Language.Lang }}">{{ with .Params.author }}{{ . }}{{ else }}Tim Bernhard{{ end }}</a>
+        <a href="{{ printf "pages/%s/about/#Tim+Bernhard" .Language.Lang | relURL }}">{{ with .Params.author }}{{ . }}{{ else }}Tim Bernhard{{ end }}</a>
       </span>
       <span class="meta-separator" aria-hidden="true">•</span>
       <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" class="dt-published">
@@ -38,10 +38,7 @@
 
     {{ with .Params.cover_image }}
     <div class="single-featured-media single-image-stage" id="single-image-stage">
-      {{ $src := . }}
-      {{ if not (or (hasPrefix . "http") (hasPrefix . "/")) }}
-        {{ $src = printf "/assets/images/%s" . }}
-      {{ end }}
+      {{ $src := partial "image-url.html" . }}
       <div class="flow-image-card single-image-card" id="single-image-card">
         <img src="{{ $src }}" alt="{{ $.Title }}" loading="eager">
       </div>

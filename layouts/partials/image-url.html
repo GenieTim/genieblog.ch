@@ -1,0 +1,8 @@
+{{- /* Resolves an image reference (URL, site-absolute path, or name below assets/images) to a URL that respects the baseURL path. */ -}}
+{{- $url := . -}}
+{{- if hasPrefix . "/" -}}
+  {{- $url = strings.TrimPrefix "/" . | relURL -}}
+{{- else if not (hasPrefix . "http") -}}
+  {{- $url = printf "assets/images/%s" . | relURL -}}
+{{- end -}}
+{{- return $url -}}

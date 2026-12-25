@@ -23,16 +23,16 @@
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 {{ with .Params.cover_image }}
-<meta property="og:image" content="{{ if hasPrefix . "http" }}{{ . }}{{ else if hasPrefix . "/" }}{{ . | absURL }}{{ else }}{{ printf "/assets/images/%s" . | absURL }}{{ end }}">
+<meta property="og:image" content="{{ partial "image-url.html" . | absURL }}">
 {{ end }}
 
 <!-- Favicons -->
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/images/favicon/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
-<link rel="manifest" href="/assets/images/favicon/site.webmanifest">
-<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "assets/images/favicon/apple-touch-icon.png" | relURL }}">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{{ "assets/images/favicon/favicon.svg" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "assets/images/favicon/favicon-32x32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "assets/images/favicon/favicon-16x16.png" | relURL }}">
+<link rel="manifest" href="{{ "assets/images/favicon/site.webmanifest" | relURL }}">
+<link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}">
 <meta name="theme-color" content="#0c1017">
 
 <!-- Webmentions -->
@@ -54,10 +54,11 @@
     var params = new URLSearchParams(window.location.search);
     var urlTheme = params.get('theme');
     var validTheme = (urlTheme === 'dark' || urlTheme === 'light') ? urlTheme : null;
-    var stored = localStorage.getItem('theme');
+    var stored = null;
+    try { stored = localStorage.getItem('theme'); } catch (_) {}
     var validStored = (stored === 'dark' || stored === 'light') ? stored : null;
     var theme = validTheme || validStored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    if (validTheme) localStorage.setItem('theme', validTheme);
+    try { if (validTheme) localStorage.setItem('theme', validTheme); } catch (_) {}
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>

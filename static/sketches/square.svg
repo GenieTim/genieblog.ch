@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Continuous Flow Square: Neutral geometric default B with rounded corners and seamless entry/exit -->
+  <path id="flow-sketch-path" d="M 25 90 C 45 90 62 86 72 74 L 72 54 C 72 46 78 42 86 42 L 154 42 C 162 42 168 46 168 54 L 168 126 C 168 134 162 138 154 138 L 86 138 C 78 138 72 134 72 126 L 72 90 C 72 82 82 78 96 78 L 144 78 C 168 78 190 85 215 90" />
+</svg>
