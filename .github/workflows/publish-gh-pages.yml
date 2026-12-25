@@ -25,7 +25,7 @@ jobs:
         run: hugo --minify -d build_gh-pages -b https://genietim.github.io/genieblog.ch/
 
       - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@4.0.0
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           branch: gh-pages
           folder: ./build_gh-pages/
