@@ -6,6 +6,8 @@ slug: cortana-vs-siri-4-verfuegbarkeit
 draft: false
 categories:
   - Cortana vs. Siri
+  - Cortana
+  - Siri
 cover_image: 2015/Unbenannt-1.png
 translationKey: 2018-01-19-cortana-vs-siri-4-verfuegbarkeit
 aliases:

@@ -6,6 +6,7 @@ slug: onennote-to-latex
 draft: false
 categories:
   - LaTeX
+  - Tutorial
 translationKey: 2020-02-12-onennote-to-latex
 ---
 

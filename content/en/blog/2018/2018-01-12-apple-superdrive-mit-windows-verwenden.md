@@ -7,6 +7,7 @@ draft: false
 categories:
   - Windows
   - Apple
+  - Tutorial
 translationKey: 2018-01-12-apple-superdrive-mit-windows-verwenden
 aliases:
   - /apple-superdrive-mit-windows-verwenden/

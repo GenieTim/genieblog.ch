@@ -6,6 +6,7 @@ slug: four-ways-to-align-two-elements-next-to-each-other-in-latex
 draft: false
 categories:
   - LaTeX
+  - Tutorial
 translationKey: 2019-08-02-four-ways-to-align-two-elements-next-to-each-other-in-latex
 aliases:
   - /four-ways-to-align-two-elements-next-to-each-other-in-latex/

@@ -25,10 +25,10 @@
         {{ i18n "published_on" }} {{ .Date.Format "January 02, 2006" }}
       </time>
 
-      {{ if and .Params.lastmod (ne .Params.lastmod .Date) }}
+      {{ if and (not .Lastmod.IsZero) (ne .Lastmod .Date) }}
       <span class="meta-separator" aria-hidden="true">•</span>
-      <time datetime="{{ (time .Params.lastmod).Format "2006-01-02T15:04:05Z07:00" }}" class="dt-updated" style="color: var(--accent-teal);">
-        {{ i18n "updated_on" }} {{ (time .Params.lastmod).Format "January 02, 2006" }}
+      <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" class="dt-updated" style="color: var(--accent-teal);">
+        {{ i18n "updated_on" }} {{ .Lastmod.Format "January 02, 2006" }}
       </time>
       {{ end }}
 

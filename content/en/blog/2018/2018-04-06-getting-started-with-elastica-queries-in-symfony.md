@@ -9,6 +9,7 @@ categories:
   - Elastica
   - Elasticsearch
   - Symfony
+  - Tutorial
 translationKey: 2018-04-06-getting-started-with-elastica-queries-in-symfony
 aliases:
   - /getting-started-with-elastica-queries-in-symfony/

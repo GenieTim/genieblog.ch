@@ -6,7 +6,6 @@ slug: ueber-essen
 draft: false
 categories:
   - Sprachaufenthalt
-  - Sprachaufenthalt
 translationKey: 2016-08-10-ueber-essen
 aliases:
   - /ueber-essen/

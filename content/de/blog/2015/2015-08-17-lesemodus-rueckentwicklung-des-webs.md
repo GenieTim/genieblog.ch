@@ -4,6 +4,9 @@ date: '2015-08-17 11:19:45+00:00'
 author: Tim Bernhard
 slug: lesemodus-rueckentwicklung-des-webs
 draft: false
+categories:
+  - Browser
+  - Website
 translationKey: 2015-08-17-lesemodus-rueckentwicklung-des-webs
 aliases:
   - /lesemodus-rueckentwicklung-des-webs/

@@ -5,8 +5,9 @@ author: Tim Bernhard
 slug: css-windows-phone-akzentfarbe
 draft: false
 categories:
-  - Windows Phone
   - CSS
+  - Windows Phone
+  - App
 translationKey: 2015-03-18-css-windows-phone-akzentfarbe
 aliases:
   - /css-windows-phone-akzentfarbe/

@@ -4,6 +4,9 @@ date: '2026-02-12 15:15:06'
 author: Tim Bernhard
 slug: some-ideas-for-papers-i-never-wrote
 draft: false
+categories:
+  - Studies
+  - Idea
 sketch: lightbulb
 translationKey: some-ideas-for-papers-i-never-wrote
 ---

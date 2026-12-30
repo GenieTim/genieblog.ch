@@ -6,6 +6,7 @@ slug: surface-windows-phone-emulator
 draft: true
 categories:
   - Windows Phone
+  - Windows
 translationKey: 2015-04-22-surface-windows-phone-emulator
 ---
 

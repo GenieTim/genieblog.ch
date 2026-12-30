@@ -7,6 +7,7 @@ draft: false
 categories:
   - CSS
   - Windows Phone
+  - App
 translationKey: 2015-03-18-css-windows-phone-akzentfarbe
 aliases:
   - /css-windows-phone-akzentfarbe/

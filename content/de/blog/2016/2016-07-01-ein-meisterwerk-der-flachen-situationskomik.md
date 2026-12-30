@@ -5,6 +5,7 @@ author: Tim Bernhard
 slug: ein-meisterwerk-der-flachen-situationskomik
 draft: false
 categories:
+  - Sprachaufenthalt
   - Moskau
 translationKey: 2016-07-01-ein-meisterwerk-der-flachen-situationskomik
 aliases:

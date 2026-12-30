@@ -6,6 +6,8 @@ slug: erkenntnisse-fuers-leben
 draft: false
 categories:
   - Language Exchange
+  - Moscow
+  - St. Petersburg
 translationKey: 2016-08-19-erkenntnisse-fuers-leben
 aliases:
   - /erkenntnisse-fuers-leben/

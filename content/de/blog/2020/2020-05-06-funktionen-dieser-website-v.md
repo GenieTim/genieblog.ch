@@ -6,6 +6,7 @@ slug: funktionen-dieser-website-v
 draft: false
 categories:
   - Genieblog
+  - Performance
 cover_image: 2020/christian-englmeier-J7EUjSlNQtg-unsplash.jpg
 translationKey: features-of-this-website-speed
 ---

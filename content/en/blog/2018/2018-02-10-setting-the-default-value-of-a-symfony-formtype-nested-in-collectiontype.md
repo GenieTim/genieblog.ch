@@ -6,6 +6,7 @@ slug: setting-the-defualt-value-of-a-symfony-formtype-nested-in-collectiontype
 draft: false
 categories:
   - PHP
+  - Symfony
 translationKey: 2018-02-10-setting-the-default-value-of-a-symfony-formtype-nested-in-collectiontype
 aliases:
   - /setting-the-defualt-value-of-a-symfony-formtype-nested-in-collectiontype/

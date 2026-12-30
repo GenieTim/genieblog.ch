@@ -5,6 +5,7 @@ author: Tim Bernhard
 slug: cpphallowelt
 draft: false
 categories:
+  - C++
   - Hello World
 translationKey: 2015-02-25-cpphallowelt
 aliases:

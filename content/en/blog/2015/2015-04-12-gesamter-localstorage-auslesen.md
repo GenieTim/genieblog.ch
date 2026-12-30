@@ -5,7 +5,9 @@ author: Tim Bernhard
 slug: gesamter-localstorage-auslesen
 draft: false
 categories:
-  - idea
+  - Idea
+  - JavaScript
+  - HTML5
 translationKey: 2015-04-12-gesamter-localstorage-auslesen
 aliases:
   - /gesamter-localstorage-auslesen/

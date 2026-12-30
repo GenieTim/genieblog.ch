@@ -4,6 +4,9 @@ date: '2015-02-25 13:41:14+00:00'
 author: Tim Bernhard
 slug: cpphallowelt
 draft: false
+categories:
+  - C++
+  - Hallo Welt
 translationKey: 2015-02-25-cpphallowelt
 aliases:
   - /cpphallowelt/

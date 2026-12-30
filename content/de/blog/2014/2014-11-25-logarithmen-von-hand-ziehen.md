@@ -8,10 +8,10 @@ categories:
   - HTML5
   - JavaScript
   - Computer
-  - JavaScript
   - Logarithmus
   - Mathematik
   - Taschenrechner
+  - Programmierung
 cover_image: 2014/log.png
 translationKey: 2014-11-25-logarithmen-von-hand-ziehen
 aliases:

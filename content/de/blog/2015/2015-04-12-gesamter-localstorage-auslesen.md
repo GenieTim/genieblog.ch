@@ -4,6 +4,10 @@ date: '2015-04-12 11:00:34+00:00'
 author: Tim Bernhard
 slug: gesamter-localstorage-auslesen
 draft: false
+categories:
+  - Idee
+  - JavaScript
+  - HTML5
 translationKey: 2015-04-12-gesamter-localstorage-auslesen
 aliases:
   - /gesamter-localstorage-auslesen/

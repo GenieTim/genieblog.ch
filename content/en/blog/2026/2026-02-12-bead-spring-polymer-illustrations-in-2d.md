@@ -4,6 +4,9 @@ date: '2026-02-12 15:01:03'
 author: Tim Bernhard
 slug: bead-spring-polymer-illustrations-in-2d
 draft: false
+categories:
+  - Studies
+  - Tools
 sketch: polymer
 translationKey: bead-spring-polymer-illustrations-in-2d
 ---

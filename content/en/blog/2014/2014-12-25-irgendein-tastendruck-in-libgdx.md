@@ -6,8 +6,8 @@ slug: irgendein-tastendruck-in-libgdx
 draft: false
 categories:
   - Java
-  - Java
   - libGDX
+  - Game
 cover_image: logo-libgdx.png
 translationKey: 2014-12-25-irgendein-tastendruck-in-libgdx
 aliases:

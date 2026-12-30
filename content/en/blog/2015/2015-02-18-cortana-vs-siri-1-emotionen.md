@@ -6,6 +6,8 @@ slug: cortana-vs-siri-1-emotionen
 draft: false
 categories:
   - Cortana vs. Siri
+  - Cortana
+  - Siri
 cover_image: 2015/cortana_emotions.gif
 translationKey: 2015-02-18-cortana-vs-siri-1-emotionen
 aliases:

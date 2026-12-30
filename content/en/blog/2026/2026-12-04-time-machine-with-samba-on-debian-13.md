@@ -4,6 +4,11 @@ date: '2026-12-04 07:02:24'
 author: Tim Bernhard & Antigravity
 slug: time-machine-with-samba-on-debian-13
 draft: false
+categories:
+  - Debian
+  - Linux
+  - Server
+  - Note
 translationKey: time-machine-with-samba-on-debian-13
 ---
 

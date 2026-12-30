@@ -6,6 +6,8 @@ slug: fenstergroessenaenderung-unterdruecken-in-libgdx
 draft: false
 categories:
   - libGDX
+  - Java
+  - Game
 cover_image: 2014/logo-libgdx.png
 translationKey: 2014-12-29-fenstergroessenaenderung-unterdruecken-in-libgdx
 aliases:

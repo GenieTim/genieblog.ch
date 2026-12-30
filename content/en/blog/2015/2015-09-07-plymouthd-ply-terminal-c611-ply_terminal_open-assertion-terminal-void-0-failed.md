@@ -6,6 +6,8 @@ slug: plymouthd-ply-terminal-c611-ply_terminal_open-assertion-terminal-void-0-fa
 draft: false
 categories:
   - Cubietruck
+  - Linux
+  - Lubuntu
 cover_image: 2015/cubietruck.jpg
 translationKey: 2015-09-07-plymouthd-ply-terminal-c611-ply_terminal_open-assertion-terminal-void-0-failed
 aliases:

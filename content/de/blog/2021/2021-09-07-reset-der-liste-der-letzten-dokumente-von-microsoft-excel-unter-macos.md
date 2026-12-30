@@ -8,6 +8,7 @@ categories:
   - bash
   - Office
   - Excel
+  - Note
 cover_image: 2021/excel_recent_list.png
 translationKey: reset-microsoft-excels-recent-documents-list-on-macos
 ---

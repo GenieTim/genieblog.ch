@@ -6,7 +6,9 @@ slug: ein-funktionierendes-netatalk-setup-unter-debian-12
 draft: false
 categories:
   - Debian
+  - Linux
   - Server
+  - Note
 translationKey: a-working-netatalk-setup-on-debian-12
 ---
 

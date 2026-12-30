@@ -9,6 +9,7 @@ categories:
   - Cortana
   - iOs
   - Siri
+  - Windows
   - Windows Phone
 cover_image: 2015/Unbenannt-1.png
 translationKey: 2015-05-05-cortana-vs-siri-2-desktop

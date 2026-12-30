@@ -6,6 +6,8 @@ slug: how-to-create-a-third-party-symfony-bundle
 draft: false
 categories:
   - PHP
+  - Symfony
+  - Tutorial
 translationKey: 2018-08-31-how-to-create-a-third-party-symfony-bundle
 aliases:
   - /how-to-create-a-third-party-symfony-bundle/

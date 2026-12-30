@@ -8,9 +8,10 @@ categories:
   - Cubietruck
   - Betriebssystem
   - Computer
-  - Cubietruck
   - Lubuntu
   - NAND
+  - Linux
+  - Tutorial
 cover_image: 2015/cubietruck.jpg
 translationKey: 2015-01-03-lubuntu-als-standardbetriebssystem-auf-dem-cubietruck-per-mac
 aliases:

@@ -8,7 +8,7 @@ categories:
   - JavaScript
   - App
   - HTML5
-  - Programmierung
+  - Programming
   - Windows Phone
 translationKey: 2015-03-30-javascript-windows-phone-hardware-backbutton-abfangen
 aliases:

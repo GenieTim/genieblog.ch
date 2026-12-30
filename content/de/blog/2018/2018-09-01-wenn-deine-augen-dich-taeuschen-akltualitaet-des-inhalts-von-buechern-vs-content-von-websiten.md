@@ -6,6 +6,9 @@ slug: wenn-deine-augen-dich-taeuschen-akltualitaet-des-inhalts-von-buechern-vs-c
 draft: false
 categories:
   - HTML5
+  - Quote
+  - Webstudio
+  - Website
 translationKey: 2018-09-01-wenn-deine-augen-dich-taeuschen-akltualitaet-des-inhalts-von-buechern-vs-content-von-websiten
 aliases:
   - /wenn-deine-augen-dich-taeuschen-akltualitaet-des-inhalts-von-buechern-vs-content-von-websiten/

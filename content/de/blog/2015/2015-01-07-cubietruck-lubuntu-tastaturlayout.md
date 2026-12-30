@@ -7,6 +7,8 @@ draft: false
 categories:
   - Cubietruck
   - Lubuntu
+  - Linux
+  - Tutorial
 cover_image: 2015/cubietruck.jpg
 translationKey: 2015-01-07-cubietruck-lubuntu-tastaturlayout
 aliases:

@@ -6,6 +6,7 @@ slug: migration-von-wordpress-jigsaw
 draft: false
 categories:
   - Genieblog
+  - WordPress
 translationKey: migration-from-wordpress-to-jigsaw
 ---
 

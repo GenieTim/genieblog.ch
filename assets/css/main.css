@@ -5,9 +5,9 @@
    ========================================================================== */
 
 :root {
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Theme: Light */
   --bg-main: #f8fafc;
@@ -1777,7 +1777,13 @@ button, input {
   color: var(--accent-amber);
 }
 
-/* Category Matrix Panel */
+/* Category Matrix Section & Panel */
+.category-matrix-section {
+  position: relative;
+  z-index: 2;
+  padding: 4rem 0 5rem 0;
+}
+
 .category-matrix-panel {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
@@ -2453,24 +2459,6 @@ button, input {
 
 .telemetry-sep {
   color: var(--border-subtle);
-}
-
-.telemetry-right {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.token-title {
-  color: var(--text-muted);
-}
-
-.token-badge {
-  background: var(--accent-gradient);
-  color: #07090e;
-  font-weight: 800;
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-sm);
 }
 
 @media (max-width: 800px) {

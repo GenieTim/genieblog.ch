@@ -6,6 +6,7 @@ slug: note-apple-music
 draft: false
 categories:
   - Note
+  - Apple
 translationKey: 2015-04-22-note-music-apple
 ---
 

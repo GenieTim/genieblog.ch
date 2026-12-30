@@ -6,6 +6,7 @@ slug: calculating-eq-c-of-a-multireaction-system
 draft: false
 categories:
   - Chemistry
+  - Mathematics
 translationKey: 2017-08-07-calculating-eq-c-of-a-multireaction-system
 ---
 

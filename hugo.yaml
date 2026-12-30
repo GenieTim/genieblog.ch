@@ -50,7 +50,6 @@ languages:
       siteAuthor: "Tim Bernhard"
       siteDescription: "A genius for a genius — Tim Bernhard's personal website & tech blog"
       tagline: "Materials Science, Code & Web Development"
-      inspirationToken: "Z3slYfqL"
     permalinks:
       page:
         blog: /blog/en/:year/:slug/
@@ -67,7 +66,6 @@ languages:
       siteAuthor: "Tim Bernhard"
       siteDescription: "A genius for a genius — Tim Bernhards persönliche Website & Tech-Blog"
       tagline: "Materialwissenschaft, Code & Webentwicklung"
-      inspirationToken: "Z3slYfqL"
     permalinks:
       page:
         blog: ../blog/de/:year/:slug/
@@ -87,7 +85,6 @@ params:
   siteName: "genieblog.ch"
   siteAuthor: "Tim Bernhard"
   siteDescription: "A genius for a genius"
-  inspirationToken: "Z3slYfqL"
   social:
     github: "https://github.com/genietim"
     twitter: "https://twitter.com/genie_tim"

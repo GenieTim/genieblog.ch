@@ -7,6 +7,7 @@ draft: false
 categories:
   - Tutorial
   - Linux
+  - Debian
 translationKey: 2018-03-20-sv-fail-runit-not-running
 aliases:
   - /sv-fail-runit-not-running/

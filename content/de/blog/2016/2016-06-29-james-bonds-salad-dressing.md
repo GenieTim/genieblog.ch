@@ -4,6 +4,8 @@ date: '2016-06-29 15:08:59+00:00'
 author: Tim Bernhard
 slug: james-bonds-salad-dressing
 draft: false
+categories:
+  - Quote
 translationKey: 2016-06-29-james-bonds-salad-dressing
 aliases:
   - /james-bonds-salad-dressing/

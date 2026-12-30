@@ -6,6 +6,7 @@ slug: javascript-die-schlechten-seiten
 draft: false
 categories:
   - JavaScript
+  - Programming
 cover_image: 2015/20170523_135327664_iOS.jpg
 translationKey: 2015-03-18-javascript-die-schlechten-seiten
 aliases:

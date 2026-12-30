@@ -6,6 +6,9 @@ slug: cortana-in-der-schweiz
 draft: false
 categories:
   - Cortana vs. Siri
+  - Cortana
+  - Windows
+  - Windows Phone
 translationKey: 2016-08-17-cortana-in-der-schweiz
 aliases:
   - /cortana-in-der-schweiz/

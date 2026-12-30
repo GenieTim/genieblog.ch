@@ -5,10 +5,11 @@ author: Tim Bernhard
 slug: spacemaster-mein-erstes-game-fuer-ios-android
 draft: false
 categories:
-  - Java
   - Android
+  - App
   - Game
   - iOs
+  - Java
   - Programmierung
 cover_image: 2015/spaceMasterIcon.png
 translationKey: 2015-06-21-spacemaster-mein-erstes-game-fuer-ios-android

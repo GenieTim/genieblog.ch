@@ -6,6 +6,7 @@ slug: fixing-0-using-this-not-in-object-context-in-joomla
 draft: false
 categories:
   - Joomla
+  - PHP
 translationKey: 2019-06-09-fixing-0-using-this-not-in-object-context-in-joomla
 aliases:
   - /fixing-0-using-this-not-in-object-context-in-joomla/
