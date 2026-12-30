@@ -130,4 +130,4 @@ What this speed is good for: the [comparison with 190 networks from the literatu
 ## Disclaimer
 
 I have finished my PhD more than a year ago, and I am not affiliated with any of the institutions mentioned in this post. The software is open source, and I am its main developer. I have no financial interest in it, and I do not receive any funding for it.
-These improvements are purely out of curiosity and passion for performance and programming, and were mostly possible thanks to two key steps becoming so easy with LLM tools like Claude and Antigravity: one the one hand, refactoring; one the other hand, having it review my "old" code and suggest improvements.
+These improvements are purely out of curiosity and passion for performance and programming, and were mostly possible thanks to two key steps becoming so easy with LLM tools like Claude and Antigravity: on the one hand, refactoring; on the other hand, having it review my "old" code and suggest improvements.
