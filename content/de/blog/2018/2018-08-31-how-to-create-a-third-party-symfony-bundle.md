@@ -47,15 +47,15 @@ Es gibt bereits verschiedene Tutorials für [dies](https://blog.jgrossi.com/2013
 
 ## Boni
 
-Um Ihrem Paket den Symfony-Charakter zu verleihen, möchten Sie z. [Dependency Injection](https://symfony.com/doc/current/components/dependency_injection.html), machen Sie eine Klasse als Service verfügbar, oder verwenden Sie die allgemeine Symfony-Konfiguration (https://symfony.com/doc/current) /components/config/definition.html) für Ihre Dienste.
+Um Ihrem Paket den Symfony-Charakter zu verleihen, möchten Sie z. [Dependency Injection](https://symfony.com/doc/current/components/dependency_injection.html), machen Sie eine Klasse als Service verfügbar, oder verwenden Sie die allgemeine Symfony-[Konfiguration](https://symfony.com/doc/current/components/config/definition.html) für Ihre Dienste.
 Dies kann leicht erreicht werden, indem die relevanten Symfony-Komponenten als Abhängigkeiten über Composer hinzugefügt werden, z.
 benutze den Befehl `composer require symfony / dependency-injection`. Anschließend können Sie sie genauso verwenden, wie Sie sie in Ihrer Symfony-Anwendung verwenden.
 Achten Sie darauf, die Abhängigkeitsversionen nicht zu stark einzuschränken, da Sie anderenfalls einen Benutzer daran hindern können, Symfony zu aktualisieren.
 
 Es gibt möglicherweise Boni, die Sie Ihrem Repository hinzufügen können, wenn es z.
-GitHub: Um Benutzern und Mitwirkenden die Möglichkeit zu geben, den Status Ihres Repositorys besser zu verstehen, integrieren Sie einige der [Apps](https://github.com/marketplace) und fügen Sie [Badges](https://shields.io/) hinzu. # /) in Ihre README-Datei.
+GitHub: Um Benutzern und Mitwirkenden die Möglichkeit zu geben, den Status Ihres Repositorys besser zu verstehen, integrieren Sie einige der [Apps](https://github.com/marketplace) und fügen Sie [Badges](https://shields.io/#/) in Ihre README-Datei hinzu.
 
-Lassen Sie uns abschließend über [testing] sprechen (https://symfony.com/doc/current/testing.html): Da Ihr Paket nicht mit einem Kernel oder ähnlichem ausgeliefert werden sollte, müssen Sie nichts einfach ausführen.
+Lassen Sie uns abschließend über [Testing](https://symfony.com/doc/current/testing.html) sprechen: Da Ihr Paket nicht mit einem Kernel oder ähnlichem ausgeliefert werden sollte, müssen Sie nichts einfach ausführen.
 Es gibt Problemumgehungen: Entweder lassen Sie Ihr Bundle in einer vollständigen Anwendung leben, z.
 als Submodul, und testen Sie die Anwendung als Ganzes.
 Oder Sie verwenden [Unit-Testing](https://symfony.com/doc/current/create_framework/unit_testing.html). Wenn Sie sich für Letzteres entscheiden, kann ich die Verwendung von [ConfigTest](https://github.com/SymfonyTest/SymfonyConfigTest) empfehlen, wenn Ihr Bundle die Konfigurationskomponente verwendet.

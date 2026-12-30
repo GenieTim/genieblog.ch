@@ -4,8 +4,9 @@
 # Resolve root-relative paths (e.g. /assets/images/...) against Hugo's static/ directory
 root_dir = "static"
 
-# Browser-like User-Agent to reduce false 403s from servers blocking default bot UAs
+# Browser-like User-Agent and Accept header to reduce false 400/403s from servers (e.g. GitHub Marketplace returns 400 for Accept: */*)
 user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+header = { "accept" = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" }
 
 # Accepted HTTP status codes
 accept = ["200..=204", "206", "429"]
@@ -44,4 +45,5 @@ exclude = [
   "^https://.*\\.sourceforge\\.net/",
   "^https://.*\\.mathworks\\.com/",
   "^https://www\\.eia\\.gov/",
+  "^https://www\\.zollinger\\.bio/",
 ]

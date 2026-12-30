@@ -17,7 +17,7 @@ aliases:
 <div class="alert">
 I am by far not the only one having written on this topic, nor did I do any good.
 
-More entertaining examples can for example be found in the following video: [https://www.youtube.com/watch?v=2pL28CcEijU[(https://www.youtube.com/watch?v=2pL28CcEijU).
+More entertaining examples can for example be found in the following video: [https://www.youtube.com/watch?v=2pL28CcEijU](https://www.youtube.com/watch?v=2pL28CcEijU).
 </div>
 
 Have you ever tried to compare 1 + 2 with 3 in JavaScript? Or assign an undefined value?
