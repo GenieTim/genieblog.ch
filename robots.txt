@@ -1,1 +1,4 @@
 User-agent: *
+Allow: /
+
+Sitemap: https://genietim.github.io/genieblog.ch/sitemap.xml
