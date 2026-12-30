@@ -110,12 +110,15 @@ export function initFlowCanvas() {
     const paginationNav = document.querySelector('.flow-pagination, nav[aria-label="Pagination"]');
     const archiveBar = document.querySelector('.flow-archive-bar');
     const sectionHeader = document.querySelector('.flow-section-header');
+    const categoryMatrix = document.querySelector('.category-matrix-panel, .category-matrix-section');
+    const siteFooter = document.querySelector('.site-footer');
 
     const heroBounds = getPageBounds(heroHeader);
     const actionsBounds = getPageBounds(heroActions);
     const clearingHeroBounds = getPageBounds(clearingHero);
     const aboutBounds = getPageBounds(aboutSection);
     const sectionHeaderBounds = getPageBounds(sectionHeader);
+    const footerBounds = getPageBounds(siteFooter);
 
     const waypoints = [];
     const recordedSketches = [];
@@ -392,22 +395,39 @@ export function initFlowCanvas() {
         const navBounds = getPageBounds(paginationNav);
         if (navBounds) {
           if (isMobile) {
-            waypoints.push({ x: winW * 0.88, y: navBounds.centerY });
+            waypoints.push({ x: Math.min(winW - 10, winW * 0.94), y: navBounds.centerY });
           } else {
-            waypoints.push({ x: Math.min(winW - 60, navBounds.right + 60), y: navBounds.centerY });
-            waypoints.push({ x: navBounds.centerX, y: navBounds.bottom + 25 });
+            const navGutterX = Math.min(winW - 12, Math.max(navBounds.right + 14, Math.min(winW - 35, navBounds.right + 45)));
+            waypoints.push({ x: navGutterX, y: navBounds.centerY });
+            waypoints.push({ x: navGutterX, y: navBounds.bottom + 20 });
           }
         }
       }
 
       if (aboutBounds) {
+        const dossierPanel = aboutSection ? (aboutSection.querySelector('.dossier-panel') || aboutSection) : null;
+        const panelBounds = getPageBounds(dossierPanel) || aboutBounds;
         if (isMobile) {
-          waypoints.push({ x: winW * 0.88, y: aboutBounds.top - 40 });
-          waypoints.push({ x: winW * 0.92, y: aboutBounds.top + 60 });
+          waypoints.push({ x: Math.min(winW - 10, winW * 0.95), y: panelBounds.top });
+          waypoints.push({ x: Math.min(winW - 10, winW * 0.95), y: panelBounds.bottom });
         } else {
-          waypoints.push({ x: winW * 0.55, y: aboutBounds.top - 60 });
-          waypoints.push({ x: Math.max(30, aboutBounds.left - 50), y: aboutBounds.top + 50 });
-          waypoints.push({ x: Math.max(30, aboutBounds.left - 30), y: aboutBounds.top + 180 });
+          const aboutGutterX = Math.min(winW - 12, Math.max(panelBounds.right + 16, Math.min(winW - 35, panelBounds.right + 40)));
+          waypoints.push({ x: aboutGutterX, y: panelBounds.top + 30 });
+          waypoints.push({ x: aboutGutterX, y: panelBounds.bottom - 20 });
+        }
+      }
+
+      if (categoryMatrix) {
+        const matrixBounds = getPageBounds(categoryMatrix);
+        if (matrixBounds) {
+          if (isMobile) {
+            waypoints.push({ x: Math.min(winW - 10, winW * 0.95), y: matrixBounds.centerY });
+            waypoints.push({ x: Math.min(winW - 10, winW * 0.95), y: matrixBounds.bottom });
+          } else {
+            const matrixGutterX = Math.min(winW - 10, Math.max(matrixBounds.right + 14, Math.min(winW - 24, matrixBounds.right + 30)));
+            waypoints.push({ x: matrixGutterX, y: matrixBounds.top + 20 });
+            waypoints.push({ x: matrixGutterX, y: matrixBounds.bottom });
+          }
         }
       }
     } 
@@ -513,7 +533,7 @@ export function initFlowCanvas() {
       if (!isMobile && proseEl) {
         const proseBounds = getPageBounds(proseEl);
         if (proseBounds) {
-          const gutterX = Math.min(winW - 35, proseBounds.right + 45);
+          const proseGutterX = Math.min(winW - 12, Math.max(proseBounds.right + 14, Math.min(winW - 35, proseBounds.right + 45)));
           const rawLandmarks = Array.from(proseEl.querySelectorAll('h2, h3, blockquote, .code-block-wrapper, pre'));
           if (alertOld) rawLandmarks.unshift(alertOld);
 
@@ -538,8 +558,9 @@ export function initFlowCanvas() {
           }
 
           landmarks.forEach((lm, idx) => {
-            const offset = (idx % 2 === 0 ? 12 : -8);
-            waypoints.push({ x: gutterX + offset, y: lm.centerY });
+            const offset = (idx % 2 === 0 ? 10 : -6);
+            const x = Math.min(winW - 10, Math.max(proseBounds.right + 10, proseGutterX + offset));
+            waypoints.push({ x, y: lm.centerY });
           });
         }
       }
@@ -548,17 +569,17 @@ export function initFlowCanvas() {
         if (webmentions) {
           const wmBounds = getPageBounds(webmentions);
           if (wmBounds) {
-            waypoints.push({ x: Math.min(winW - 40, wmBounds.right + 35), y: wmBounds.centerY });
+            const wmGutterX = Math.min(winW - 12, Math.max(wmBounds.right + 14, Math.min(winW - 35, wmBounds.right + 35)));
+            waypoints.push({ x: wmGutterX, y: wmBounds.centerY });
           }
         }
 
         if (postNav) {
           const navBounds = getPageBounds(postNav);
           if (navBounds) {
-            waypoints.push({ x: Math.min(winW - 35, navBounds.right + 35), y: navBounds.top });
-            waypoints.push({ x: navBounds.right + 15, y: navBounds.centerY });
-            waypoints.push({ x: navBounds.right - 25, y: navBounds.bottom + 20 });
-            waypoints.push({ x: navBounds.centerX + 40, y: navBounds.bottom + 50 });
+            const navGutterX = Math.min(winW - 12, Math.max(navBounds.right + 14, Math.min(winW - 35, navBounds.right + 35)));
+            waypoints.push({ x: navGutterX, y: navBounds.top });
+            waypoints.push({ x: navGutterX, y: navBounds.bottom });
           }
         }
       }
@@ -673,10 +694,15 @@ export function initFlowCanvas() {
       }
     }
 
-    // Exit trail
+    // Exit trail: tuck smoothly behind the footer without crossing content
     const lastWp = waypoints[waypoints.length - 1];
     if (lastWp) {
-      waypoints.push({ x: lastWp.x, y: lastWp.y + 120 });
+      if (lastWp.x <= winW && footerBounds) {
+        const exitY = Math.max(lastWp.y + 80, footerBounds.top + 90);
+        waypoints.push({ x: lastWp.x, y: exitY });
+      } else {
+        waypoints.push({ x: lastWp.x, y: lastWp.y + 120 });
+      }
     }
 
     // Sample into dense points
@@ -901,14 +927,11 @@ export function initFlowCanvas() {
 
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  let speedMultiplier = 1.0;
-  document.querySelectorAll('.flow-post-entry a, .hero-monolith-actions a, .btn-flow-archive, .single-sketch-stage, .single-image-stage, .post-navigation a, .taxonomy-sketch-stage').forEach(el => {
-    el.addEventListener('mouseenter', () => { speedMultiplier = 1.35; });
-    el.addEventListener('mouseleave', () => { speedMultiplier = 1.0; });
-  });
+  const siteHeaderEl = document.querySelector('.site-header');
+  const siteFooterEl = document.querySelector('.site-footer');
 
   function render(timeNow) {
-    const dt = Math.min(0.1, (timeNow - lastTime) / 1000);
+    const dt = Math.min(0.1, Math.max(0, (timeNow - lastTime) / 1000));
     lastTime = timeNow;
 
     ctx.clearRect(0, 0, width, height);
@@ -924,26 +947,20 @@ export function initFlowCanvas() {
         targetSegLen = Math.max(baseSegLen, isMobile ? sLen * 0.95 + 80 : sLen + 140);
       }
 
-      currentSegLen += (targetSegLen - currentSegLen) * 0.14;
-
-      const isDwellActive = sketchMilestones.some(m => Math.abs(targetHeadDist - (m.endDist + 15)) < 6);
-
-      if (isUserScrolling) {
-        currentHeadDist += (targetHeadDist - currentHeadDist) * 0.18;
-      } else if (isDwellActive) {
-        currentHeadDist += (targetHeadDist - currentHeadDist) * 0.10;
-        const breath = Math.sin(timeNow * 0.0018) * 7;
-        currentHeadDist = targetHeadDist + breath;
+      const segAlpha = 1 - Math.exp(-dt * 9);
+      const segDiff = targetSegLen - currentSegLen;
+      if (Math.abs(segDiff) > 0.25) {
+        currentSegLen += segDiff * segAlpha;
       } else {
-        currentHeadDist += (targetHeadDist - currentHeadDist) * 0.08;
-        const ambientSpeed = 50 * speedMultiplier;
-        const nearSketch = sketchMilestones.some(m => currentHeadDist > m.startDist - 30 && currentHeadDist < m.endDist);
-        if (!nearSketch) {
-          const maxDrift = Math.min(totalPathLength, targetHeadDist + 120);
-          if (currentHeadDist < maxDrift) {
-            currentHeadDist = Math.min(maxDrift, currentHeadDist + ambientSpeed * dt);
-          }
-        }
+        currentSegLen = targetSegLen;
+      }
+
+      const headAlpha = 1 - Math.exp(-dt * (isUserScrolling ? 12 : 10));
+      const headDiff = targetHeadDist - currentHeadDist;
+      if (Math.abs(headDiff) > 0.25) {
+        currentHeadDist += headDiff * headAlpha;
+      } else {
+        currentHeadDist = targetHeadDist;
       }
 
       const head = Math.min(totalPathLength, Math.max(currentSegLen * 0.4, currentHeadDist));
@@ -959,31 +976,45 @@ export function initFlowCanvas() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         const strokeColor = isDark ? '#f59e0b' : '#d97706';
 
-        ctx.beginPath();
-        let started = false;
+        // Clip between header bottom and footer top so the line emerges from behind
+        // the (frosted-glass) header and tucks cleanly behind the footer.
+        const clipTop = siteHeaderEl ? Math.max(0, siteHeaderEl.getBoundingClientRect().bottom) : 0;
+        const clipBottom = siteFooterEl ? Math.min(height, siteFooterEl.getBoundingClientRect().top) : height;
+        const clipHeight = Math.max(0, clipBottom - clipTop);
 
-        for (let i = iTail; i <= iHead; i++) {
-          const pt = pathPoints[i];
-          const vx = pt.x - scrollX;
-          const vy = pt.y - scrollY;
+        if (clipHeight > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, clipTop, width, clipHeight);
+          ctx.clip();
 
-          if (vy >= -120 && vy <= height + 120 && vx >= -120 && vx <= width + 120) {
-            if (!started) {
-              ctx.moveTo(vx, vy);
-              started = true;
-            } else {
-              ctx.lineTo(vx, vy);
+          ctx.beginPath();
+          let started = false;
+
+          for (let i = iTail; i <= iHead; i++) {
+            const pt = pathPoints[i];
+            const vx = pt.x - scrollX;
+            const vy = pt.y - scrollY;
+
+            if (vy >= -120 && vy <= height + 120 && vx >= -120 && vx <= width + 120) {
+              if (!started) {
+                ctx.moveTo(vx, vy);
+                started = true;
+              } else {
+                ctx.lineTo(vx, vy);
+              }
+            } else if (started) {
+              started = false;
             }
-          } else if (started) {
-            started = false;
           }
-        }
 
-        ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = isMobile ? 1.8 : 2.4;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.stroke();
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = isMobile ? 1.8 : 2.4;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+          ctx.restore();
+        }
       }
     }
 
@@ -1000,6 +1031,20 @@ export function initFlowCanvas() {
       onScroll();
     }, 100);
   });
+
+  // Lazy images and web fonts move the content after the path has been built: route it again
+  let layoutFrameId = null;
+  function onLayoutChange() {
+    if (layoutFrameId) return;
+    layoutFrameId = requestAnimationFrame(() => {
+      layoutFrameId = null;
+      const headOffset = currentHeadDist - targetHeadDist;
+      buildPath();
+      // The distances before the head may have changed: keep the head where it was relative to its target
+      targetHeadDist = getTargetDistForScroll(window.scrollY || window.pageYOffset);
+      currentHeadDist = targetHeadDist + headOffset;
+    });
+  }
 
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && !prefersReducedMotion) {
@@ -1020,4 +1065,11 @@ export function initFlowCanvas() {
   onScroll();
   currentHeadDist = targetHeadDist;
   render(performance.now());
+
+  if ('ResizeObserver' in window) {
+    const layoutObserver = new ResizeObserver(onLayoutChange);
+    layoutObserver.observe(document.body);
+    // An image can also grow within its post without changing the height of the page
+    document.querySelectorAll('.flow-image-card, .category-image-card, .single-image-card').forEach(el => layoutObserver.observe(el));
+  }
 }

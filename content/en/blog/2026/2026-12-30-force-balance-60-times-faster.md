@@ -3,7 +3,7 @@ title: The Force Balance is now 60 times faster (if you set a cut-off)
 date: '2026-12-30 14:00:00'
 author: Tim Bernhard
 slug: force-balance-60-times-faster
-draft: true
+draft: false
 categories:
   - Programming
   - Studies

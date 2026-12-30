@@ -3,7 +3,7 @@ title: Making the Normal Mode Analysis faster, mostly by computing less
 date: '2026-12-30 13:00:00'
 author: Tim Bernhard
 slug: making-the-normal-mode-analysis-faster
-draft: true
+draft: false
 categories:
   - Programming
   - Studies

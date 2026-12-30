@@ -3,7 +3,7 @@ title: Some papers I never wrote, now at least as drafts
 date: '2026-12-30 12:00:00'
 author: Tim Bernhard
 slug: some-papers-i-never-wrote-now-at-least-drafts
-draft: true
+draft: false
 categories:
   - Studies
   - Idea
@@ -64,7 +64,7 @@ The DPD strands are also about 2.5% longer, with an end-to-end distance of 6.02 
 
 An earlier version had only 100 cross-links, and a phantom modulus 1.7 times as high for DPD as for MC. Nearly all of that was an artefact: the MC generator always connects to the nearest periodic image, so in a box that small, it cannot make strands as long as they should be. Check your box size.
 
-Second, with the structures that made me want to investigate this in the first place: the (Kremer-Grest) MD networks behind [Gusev & Schwarz (2022)](https://genietim.github.io/pylimer-tools/auto_examples/force_balance/plot_literature_comparison.html#deviations-per-publication), which I got from my colleague. Three of them are outliers in the comparison with the literature, namely those with cross-links for up to three strands (_f_ = 3) and the lowest conversion, _p_ = 0.85. With MC networks, the Force Balance predicted a modulus that was 17 to 28% too low. With the MD structures instead, it was 9 to 11%. (Both are from an older version of the code; the current one gives 15 to 25% for MC, and I have not repeated the MD ones.) So a good part of the difference comes from the structure, not from the method.
+Second, with the structures that made me want to investigate this in the first place: the (Kremer-Grest) MD networks behind [Gusev & Schwarz (2022)](https://genietim.github.io/pylimer-tools/auto_examples/force_balance/plot_literature_comparison.html#deviations-per-publication), which I got from my colleague. Three of them are outliers in the comparison with the literature, namely those with cross-links for up to three strands (_f_ = 3) and the lowest conversion, _p_ = 0.85. With MC networks of the same composition, the Force Balance predicts a modulus that is 15 to 24% too low. With the MD structures instead, only 4 to 5% remain. So most of the difference comes from the structure, not from the method. (This does not make the MD structures better in general: for the other 27 systems, they give a modulus that is 5% too high on average, and the MC networks 1%.)
 
 During the PhD, I compared end-to-end distances, loop distributions, radii of gyration, and so on, but never found something that would explain it. Meanwhile, I have: the functionality, i.e., how many strands are actually connected to each cross-link, is distributed differently.
 
@@ -74,9 +74,13 @@ _Share of cross-links by the number of strands connected to them, at the same co
 
 In MC, every reactive site has practically the same chance to react, so the result is close to a binomial distribution. In MD, the reacted sites are concentrated on fewer cross-links: for _f_ = 3, 69.5% of the cross-links are fully connected instead of 61.8%, and 12.0% have one strand or none instead of 6.4%. In return, there are far fewer with exactly one strand missing (18.5 instead of 31.8%). All 40 MD networks I have from this series deviate in this direction, with _f_ = 3 and 4, conversions from 0.85 to 0.98, and strands from 19 to 159 beads. The deviation gets smaller for longer strands.
 
-This matters most for exactly the three outliers. With _f_ = 3, only a fully connected cross-link can branch; with two strands, it merely makes a strand longer. And _p_ = 0.85 is the closest to the gel point (about 0.71) in this set. Putting the two distributions into the Miller-Macosko theory, which knows nothing else about the structure, gives a phantom modulus 17% lower for the binomial one (for the shortest strands). For _f_ = 4 at the same conversion, it is only 4%, and at most 6% for all higher conversions. In the Force Balance, the phantom modulus for the shortest strands was 29% lower for MC, so the functionality seems to be a large part of the explanation, but not all of it.
+This matters most for exactly the three outliers. With _f_ = 3, only a fully connected cross-link can branch; with two strands, it merely makes a strand longer. And _p_ = 0.85 is the closest to the gel point (about 0.71) in this set.
 
-**Missing for a paper:** why the MD cross-links react like this, and whether it depends on how the cross-linking is simulated. Also, the direct test: MC networks with the functionality distribution from MD. If the explanation holds, the three outliers should move clearly closer to the MD results.
+To test it, I kept the cross-link positions of the MD networks, but connected the strands anew at random: once with the functionalities from MD, once with binomial ones. This alone lowers the phantom modulus by 23, 17 and 17% for the three strand lengths (standard error about 2%). For comparison, the MC networks are 23, 25 and 8% below the MD ones, though with only one MD network each. So the functionality can explain most of the difference, but not the details per strand length. The number of loops is similar in both and does not explain it. What may contribute as well: the strands in most of the MD networks are stretched slightly more than ideal ones, and there are a few more strands with no reacted end than expected.
+
+As for the why, I only have a hint. In MD simulations I ran myself (_f_ = 4), the distribution is nearly binomial at low conversion, and gets broader the more has reacted. Maybe, towards the end, it is mostly a question of whether there is still a free strand end nearby: some regions finish, others starve. I have not tested that.
+
+**Missing for a paper:** the actual reason for the distribution, and how it depends on the way the cross-linking is simulated. Also, more than one MD network per system, and the same test with entanglements, as the one above is for the phantom modulus only.
 
 ## 4. Cross-linking cut-off in MD simulations
 
