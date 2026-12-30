@@ -1,0 +1,98 @@
+{{- $p := .page -}}
+{{- $canonical := .canonical -}}
+{{- $desc := .description -}}
+{{- $image := .image -}}
+{{- $siteURL := "" | absURL -}}
+{{- $homeURL := $p.Site.Home.Permalink | partial "clean-url.html" -}}
+{{- $personId := printf "%s#person" $siteURL -}}
+{{- $websiteId := printf "%s#website" $siteURL -}}
+
+{{- $sameAs := slice -}}
+{{- with $p.Site.Params.social.github }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- with $p.Site.Params.social.linkedin }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- with $p.Site.Params.social.twitter }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- with $p.Site.Params.social.webstudio }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personId
+  "name" $p.Site.Params.siteAuthor
+  "url" $siteURL
+  "image" ("assets/images/portrait-tim.jpg" | absURL)
+  "sameAs" $sameAs
+  "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "ETH Zürich")
+-}}
+
+{{- $graph := slice -}}
+
+{{- if $p.IsHome -}}
+  {{- $website := dict
+    "@type" "WebSite"
+    "@id" $websiteId
+    "name" $p.Site.Title
+    "url" $homeURL
+    "description" $desc
+    "inLanguage" $p.Language.Lang
+    "author" (dict "@id" $personId)
+  -}}
+  {{- $graph = $graph | append $website $person -}}
+{{- else if and $p.IsPage (eq $p.Section "blog") -}}
+  {{- $authorName := $p.Params.author | default $p.Site.Params.siteAuthor -}}
+  {{- $authorObj := dict "@id" $personId -}}
+  {{- if ne $authorName $p.Site.Params.siteAuthor -}}
+    {{- $authorObj = dict "@type" "Person" "name" $authorName -}}
+  {{- end -}}
+
+  {{- $posting := dict
+    "@type" "BlogPosting"
+    "@id" (printf "%s#article" $canonical)
+    "headline" $p.Title
+    "description" $desc
+    "url" $canonical
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" $canonical)
+    "image" $image
+    "datePublished" ($p.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (($p.Lastmod | default $p.Date).Format "2006-01-02T15:04:05Z07:00")
+    "inLanguage" $p.Language.Lang
+    "wordCount" $p.WordCount
+    "author" $authorObj
+    "publisher" (dict "@id" $personId)
+  -}}
+  {{- with $p.Params.categories -}}
+    {{- $posting = merge $posting (dict "keywords" .) -}}
+  {{- end -}}
+
+  {{- $blogURL := ("blog/" | absLangURL) -}}
+  {{- $breadcrumbs := dict
+    "@type" "BreadcrumbList"
+    "itemListElement" (slice
+      (dict "@type" "ListItem" "position" 1 "name" $p.Site.Title "item" $homeURL)
+      (dict "@type" "ListItem" "position" 2 "name" (i18n "menu_blog") "item" $blogURL)
+      (dict "@type" "ListItem" "position" 3 "name" $p.Title "item" $canonical)
+    )
+  -}}
+  {{- $graph = $graph | append $posting $person $breadcrumbs -}}
+{{- else if eq $p.Kind "term" -}}
+  {{- $catsURL := ("categories/" | absLangURL) -}}
+  {{- $breadcrumbs := dict
+    "@type" "BreadcrumbList"
+    "itemListElement" (slice
+      (dict "@type" "ListItem" "position" 1 "name" $p.Site.Title "item" $homeURL)
+      (dict "@type" "ListItem" "position" 2 "name" (i18n "all_categories") "item" $catsURL)
+      (dict "@type" "ListItem" "position" 3 "name" $p.Title "item" $canonical)
+    )
+  -}}
+  {{- $collection := dict
+    "@type" "CollectionPage"
+    "@id" $canonical
+    "name" $p.Title
+    "url" $canonical
+    "inLanguage" $p.Language.Lang
+  -}}
+  {{- $graph = $graph | append $collection $breadcrumbs -}}
+{{- end -}}
+
+{{- if gt (len $graph) 0 -}}
+{{- $schema := dict "@context" "https://schema.org" "@graph" $graph -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end -}}

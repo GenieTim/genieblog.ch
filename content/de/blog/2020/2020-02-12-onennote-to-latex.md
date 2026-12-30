@@ -11,7 +11,7 @@ translationKey: 2020-02-12-onennote-to-latex
 ---
 
 Es dauerte ein paar Versuche und Schritte, aber es gelang mir schließlich, einige meiner Vorlesungsnotizen nach LaTeX zu exportieren.
-Ich habe sie in [OneNote](https://www.onenote.com/) auf meinem Surface-Gerät aufgenommen, da dies der einfachste und schnellste Weg ist, die Notizen zu "prototypisieren". Aufgrund meiner Erfahrung und aller Verknüpfungs-, Copy-Paste- und Shortcut-möglichkeiten schreibe ich die Gleichungen schneller als
+Ich habe sie in [OneNote](https://onenote.cloud.microsoft/) auf meinem Surface-Gerät aufgenommen, da dies der einfachste und schnellste Weg ist, die Notizen zu "prototypisieren". Aufgrund meiner Erfahrung und aller Verknüpfungs-, Copy-Paste- und Shortcut-möglichkeiten schreibe ich die Gleichungen schneller als
 Komiltonen, die sie tatsächlich von Hand ausschreiben.
 Um meine Notizen anderen Personen zur Bearbeitung zur Verfügung zu stellen, kann ich die bereitgestellten Exportoptionen verwenden
 in der OneNote-Windows-App: docx, pdf oder erneut OneNote.
@@ -23,7 +23,7 @@ Und obwohl das OneNote-Format [offen](https://docs.microsoft.com/en-us/openspecs
 
 Bei einem anderen Projekt habe ich bereits mit der OneNote-API gearbeitet, also habe ich versucht, sie mit dieser zu exportieren.
 Kein Glück, da die Gleichungen einfach nicht drin sind.
-Eine Möglichkeit, programmgesteuert auf die OneNote-Gleichungen zuzugreifen, ist die Verwendung von [OneNote online](https://onenote.com): Dort finden Sie die Gleichungen als MathML in der HTML-Quelle.
+Eine Möglichkeit, programmgesteuert auf die OneNote-Gleichungen zuzugreifen, ist die Verwendung von [OneNote online](https://onenote.cloud.microsoft/): Dort finden Sie die Gleichungen als MathML in der HTML-Quelle.
 Um den Code von der OneNote-Webseite zu extrahieren, habe ich ein kleines Skript um [puppeteer](https://pptr.dev/) geschrieben: [check it out](https://github.com/GenieTim/OneNoteExporter)!
 
 Dieser HTML-Code könnte dann mithilfe von [pandoc](https://github.com/jgm/pandoc), das tatsächlich MathML unterstützt, in LaTeX konvertiert werden.

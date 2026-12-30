@@ -1,0 +1,47 @@
+# Lychee link checker configuration
+# Docs: https://lychee.cli.rs/
+
+# Resolve root-relative paths (e.g. /assets/images/...) against Hugo's static/ directory
+root_dir = "static"
+
+# Browser-like User-Agent to reduce false 403s from servers blocking default bot UAs
+user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+# Accepted HTTP status codes
+accept = ["200..=204", "206", "429"]
+
+timeout = 20
+max_retries = 3
+retry_wait_time = 2
+
+# Exclude generated directories, dependencies, and Hugo redirect-only pages
+exclude_path = [
+  "node_modules",
+  "build_.*",
+  "public",
+  "scratch",
+  "content/(de|en)/pages/about\\.md",
+]
+
+# Exclude domains that block automated CI requests with bot challenges (401/403/999)
+exclude = [
+  # Legacy exclusions from mlc_config.json
+  "^https://php\\.net",
+  "^https://codepen\\.io",
+  "^https://app\\.fossa\\.com/",
+  "^https://www\\.g2\\.com/products/",
+  "^https://www\\.linkedin\\.com/in/timgeniebernhard/",
+  # README workflow badges
+  "^https://github\\.com/GenieTim/genieblog\\.ch/workflows/",
+  "^https://github\\.com/GenieTim/genieblog\\.ch/actions\\?query=",
+  # Bot-protected sites returning 401/403 to GitHub Actions runners
+  "^https://unsplash\\.com/",
+  "^https://doi\\.org/",
+  "^https://academic\\.oup\\.com/",
+  "^https://stackoverflow\\.com/",
+  "^https://(.*\\.)?stackexchange\\.com/",
+  "^https://www\\.npmjs\\.com/",
+  "^https://.*\\.sourceforge\\.net/",
+  "^https://.*\\.mathworks\\.com/",
+  "^https://www\\.eia\\.gov/",
+]

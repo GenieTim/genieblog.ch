@@ -28,6 +28,7 @@ export const BUILTIN_SKETCHES = {
 };
 
 const svgCache = new Map();
+const sampledPathCache = new Map();
 let sharedSvgContainer = null;
 
 function getSharedSvgContainer() {
@@ -61,44 +62,52 @@ export async function fetchSvgPath(url) {
 
 export function sampleSvgPath(dString, cx, cy, maxW, maxH) {
   if (!dString) return [];
-  const svgRoot = getSharedSvgContainer();
-  const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  pathEl.setAttribute('d', dString);
-  svgRoot.appendChild(pathEl);
+  let cached = sampledPathCache.get(dString);
+  if (!cached) {
+    const svgRoot = getSharedSvgContainer();
+    const pathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pathEl.setAttribute('d', dString);
+    svgRoot.appendChild(pathEl);
 
-  const totalLen = pathEl.getTotalLength();
-  if (!totalLen || totalLen <= 0) {
+    const totalLen = pathEl.getTotalLength();
+    if (!totalLen || totalLen <= 0) {
+      svgRoot.removeChild(pathEl);
+      return [];
+    }
+
+    const step = Math.max(3, Math.min(8, totalLen / 70));
+    const rawPoints = [];
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+
+    for (let dist = 0; dist <= totalLen; dist += step) {
+      const pt = pathEl.getPointAtLength(dist);
+      rawPoints.push({ x: pt.x, y: pt.y });
+      if (pt.x < minX) minX = pt.x;
+      if (pt.x > maxX) maxX = pt.x;
+      if (pt.y < minY) minY = pt.y;
+      if (pt.y > maxY) maxY = pt.y;
+    }
+
+    const endPt = pathEl.getPointAtLength(totalLen);
+    rawPoints.push({ x: endPt.x, y: endPt.y });
+    if (endPt.x < minX) minX = endPt.x;
+    if (endPt.x > maxX) maxX = endPt.x;
+    if (endPt.y < minY) minY = endPt.y;
+    if (endPt.y > maxY) maxY = endPt.y;
+
     svgRoot.removeChild(pathEl);
-    return [];
+
+    cached = {
+      rawPoints,
+      rawW: Math.max(1, maxX - minX),
+      rawH: Math.max(1, maxY - minY),
+      rawCx: (minX + maxX) * 0.5,
+      rawCy: (minY + maxY) * 0.5
+    };
+    sampledPathCache.set(dString, cached);
   }
 
-  const step = Math.max(3, Math.min(8, totalLen / 70));
-  const rawPoints = [];
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-
-  for (let dist = 0; dist <= totalLen; dist += step) {
-    const pt = pathEl.getPointAtLength(dist);
-    rawPoints.push({ x: pt.x, y: pt.y });
-    if (pt.x < minX) minX = pt.x;
-    if (pt.x > maxX) maxX = pt.x;
-    if (pt.y < minY) minY = pt.y;
-    if (pt.y > maxY) maxY = pt.y;
-  }
-
-  const endPt = pathEl.getPointAtLength(totalLen);
-  rawPoints.push({ x: endPt.x, y: endPt.y });
-  if (endPt.x < minX) minX = endPt.x;
-  if (endPt.x > maxX) maxX = endPt.x;
-  if (endPt.y < minY) minY = endPt.y;
-  if (endPt.y > maxY) maxY = endPt.y;
-
-  svgRoot.removeChild(pathEl);
-
-  const rawW = Math.max(1, maxX - minX);
-  const rawH = Math.max(1, maxY - minY);
-  const rawCx = (minX + maxX) * 0.5;
-  const rawCy = (minY + maxY) * 0.5;
-
+  const { rawPoints, rawW, rawH, rawCx, rawCy } = cached;
   const scale = Math.min(maxW / rawW, maxH / rawH);
 
   return rawPoints.map(p => ({

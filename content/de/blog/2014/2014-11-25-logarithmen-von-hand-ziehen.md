@@ -21,10 +21,13 @@ aliases:
 
 Wie zieht ein Taschenrechner den Logarithmus? Dieser Frage möchte ich in diesem Beitrag nachgehen und mit HTML und JavaScript den ersten Schritt eines entsprechenden Logarithmus-Zieher programmieren.
 
-## Von logb() zu lg()
+## Von <inline-math>\log_b()</inline-math> zu <inline-math>\lg()</inline-math>
 
-Zuerst lohnt es sich, die Umrechnungsformel zum Zehnerlogarithmus anzusehen: logb(x) = loga(x) / loga(b)
-Somit gilt logb(x) = log10(x) / log10(b) und den einzigen Logarithmus, der noch zu ziehen ist, ist der dekadische, auch geschrieben als lg().
+Zuerst lohnt es sich, die Umrechnungsformel zum Zehnerlogarithmus anzusehen:
+
+<math>\log_b(x) = \frac{\log_a(x)}{\log_a(b)}</math>
+
+Somit gilt <inline-math>\log_b(x) = \frac{\log_{10}(x)}{\log_{10}(b)}</inline-math> und den einzigen Logarithmus, der noch zu ziehen ist, ist der dekadische, auch geschrieben als <inline-math>\lg()</inline-math>.
 
 Was soll das denn bringen? Den Logarithmus von 10 zu ziehen ist um Welten einfacher, als von den meisten anderen Zahlen.
 Ausserdem muss man so nur eine Weise einprogrammieren, wie der Logarithmus gezogen werden soll, und nicht für jeden anderen Logarithmus wieder einen eigenen Weg.
@@ -111,8 +114,8 @@ Gibt den Logarithmus mit 15 Stellen aus */
         return gesucht.replace("0000000000", "0");
     }
 
-Wir beschränken uns immer nur auf eine Ziffer, genauer: auf die _i-_te Ziffer.
-Wir zählen dann die temporäre Zahl c in Einerschritten rauf, bis sie grösser ist oder entspricht dem eingegebenen Wert beim ersten Mal, die anderen Male die Eingabe ohne die vordersten_ i_ Ziffern.
+Wir beschränken uns immer nur auf eine Ziffer, genauer: auf die <inline-math>i</inline-math>-te Ziffer.
+Wir zählen dann die temporäre Zahl <inline-math>c</inline-math> in Einerschritten rauf, bis sie grösser ist oder entspricht dem eingegebenen Wert beim ersten Mal, die anderen Male die Eingabe ohne die vordersten <inline-math>i</inline-math> Ziffern.
 Die hinteren Ziffern werden jeweils mit `zahl = power(zahl, basis)` nach vorne geschoben.
 
 Und für was steht power()? Das ist unser Ersatz für `Math.pow()`. Ja, zugegeben, diese Namenswahl ist nicht sehr einfallsreich.

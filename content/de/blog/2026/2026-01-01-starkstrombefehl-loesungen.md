@@ -3,7 +3,7 @@ title: Starkstrombefehl Lösungen
 date: '2026-01-01 00:00:00'
 author: Tim Bernhard
 slug: starkstrombefehl-loesungen
-draft: false
+draft: true
 categories:
   - Note
 translationKey: 2026-01-01-starkstrombefehl-loesungen

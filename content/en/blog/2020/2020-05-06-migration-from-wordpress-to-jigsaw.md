@@ -30,7 +30,7 @@ As for the Pros, on why to do the migration, I found:
 While there are also some cons:
 
 * Handling multiple languages is not as a charm as I would have hoped for. Admittedly, it is not very sensible for me to keep writing my posts in two languages.
-* I do not like the [directory structure](https://github.com/tightenco/jigsaw/issues/432) imposed by Jigsaw very much.
+* I do not like the [directory structure](https://github.com/tighten/jigsaw/issues/432) imposed by Jigsaw very much.
 
 ## How To Migrate
 

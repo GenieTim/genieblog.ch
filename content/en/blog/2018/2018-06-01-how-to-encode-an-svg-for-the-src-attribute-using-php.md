@@ -20,9 +20,6 @@ The standard [PHP `urlencode`](https://www.php.net/manual/de/function.urlencode.
 Instead, the function [`rawurlencode`](https://www.php.net/manual/de/function.rawurlencode.php) has to be used.
 Took me some time to realize.
 
-<!-- codepen does not like being checked for availability -->
-<!-- markdown-link-check-disable-next-line -->
-
 As soon as you get this, you can also take over some other optimizations; maybe get inspired by [Taylor Hunt](https://codepen.io/tigt/post/optimizing-svgs-in-data-uris)s
 [mini-svg-uri](https://github.com/tigt/mini-svg-data-uri) to decode some characters manually to improve the overall size.
 A final function could possibly look like this:

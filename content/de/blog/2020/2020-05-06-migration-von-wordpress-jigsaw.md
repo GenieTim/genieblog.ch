@@ -30,7 +30,7 @@ In Bezug auf die Vorteile der Migration habe ich Folgendes gefunden:
 Es gibt aber auch einige Nachteile:
 
 * Der Umgang mit mehreren Sprachen ist nicht so einfach, wie ich es mir erhofft hätte. Zugegeben, es ist für mich eh nicht sehr sinnvoll, meine Beiträge weiterhin in zwei Sprachen zu schreiben, doch noch habe ich mich dafür entschieden.
-* Ich mag die von Jigsaw auferlegte [Verzeichnisstruktur](https://github.com/tightenco/jigsaw/issues/432) nicht sehr.
+* Ich mag die von Jigsaw auferlegte [Verzeichnisstruktur](https://github.com/tighten/jigsaw/issues/432) nicht sehr.
 
 ## How To Migrate
 Es gibt zwei Schritte, die zur Vorbereitung ausgeführt werden können:

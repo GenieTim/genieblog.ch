@@ -11,8 +11,8 @@ export function initReadingProgress() {
     window.addEventListener('scroll', () => {
       const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-      progressBar.style.width = scrolled + '%';
+      const scrolled = height > 0 ? Math.min(1, Math.max(0, winScroll / height)) : 0;
+      progressBar.style.transform = `scaleX(${scrolled})`;
     }, { passive: true });
   } else if (progressBar) {
     progressBar.style.display = 'none';

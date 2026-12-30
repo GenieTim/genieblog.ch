@@ -7,7 +7,6 @@ summaryLength: 40
 
 taxonomies:
   category: categories
-  tag: tags
 
 mediaTypes:
   application/json:

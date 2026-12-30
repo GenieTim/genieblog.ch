@@ -27,7 +27,7 @@ Beachten Sie, dass der gesamte Code auf das wesentliche reduziert wurde, um die 
 
 [Flowfram](https://ctan.org/pkg/flowfram?lang=en) ist ein package, das geladen und konfiguriert werden muss.
 Im Folgenden werde ich nur die Art und Weise auflisten, wie zwei einfache Bildelemente nebeneinander ausgerichtet werden, obwohl dieses Paket viel mehr Möglichkeiten bietet.
-Weitere Informationen finden Sie in der [Dokumentation](http://mirrors.ctan.org/macros/latex/contrib/flowfram/flowfram.pdf).
+Weitere Informationen finden Sie in der [Dokumentation](https://mirror.ctan.org/macros/latex/contrib/flowfram/flowfram-manual.pdf).
 
 ```tex
 % ...

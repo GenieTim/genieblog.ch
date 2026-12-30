@@ -23,7 +23,7 @@ This can be done either with the keyboard shortcuts _cmd + shift + 3_ or _cmd + 
 
 However, this approach is not worthwhile for longer code that breaks the screen.
 Fortunately, there is at least one other solution: Export the code with _file -> print -> adobe pdf_ or _file -> print -> adobe pdf_ from your editor of choice to a pdf that you can integrate without troubles. 
-If the Adobe PDF selection as a printer is not available, you can download the freeware [CutePDF Writer] (http://www.cutepdf.com/products/cutepdf/writer.asp) and select it in the print dialog.
+If the Adobe PDF selection as a printer is not available, you can download the freeware [CutePDF Writer](http://www.cutepdf.com/products/cutepdf/writer.asp) and select it in the print dialog.
 But be careful if you choose this program that you do not accidentally install the ask-toolbar.
 Depending on the print dialog, it is not even necessary to select Adobe PDF as the printer, and the print dialog offers its own option of exporting the code as a PDF (see following screenshot).
-[![Druckdialog TextWrangler](https://genieblog.ch/assets/images/Screen-Shot-2015-02-10-at-14.51.55.png)](http://genieblog.ch/assets/images/Screen-Shot-2015-02-10-at-14.51.55.png)
+[![Druckdialog TextWrangler](/assets/images/2015/Screen-Shot-2015-02-10-at-14.51.55.png)](/assets/images/2015/Screen-Shot-2015-02-10-at-14.51.55.png)

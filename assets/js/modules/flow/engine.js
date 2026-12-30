@@ -14,6 +14,10 @@ export function initFlowCanvas() {
   const ctx = flowCanvas.getContext('2d');
   let width = 0;
   let height = 0;
+  let isMobile = false;
+  let strokeColor = '#d97706';
+  let cachedHeaderBottom = 0;
+  let cachedFooterTopPage = Infinity;
   let animationFrameId = null;
   let pathPoints = [];
   let pathDistances = [];
@@ -25,9 +29,24 @@ export function initFlowCanvas() {
   let isUserScrolling = false;
   let scrollTimeout = null;
   let currentSegLen = 850;
+  let needsRedraw = true;
+  let lastRenderedScrollY = -1;
+  let lastRenderedScrollX = -1;
+  let lastRenderedHeadDist = -1;
+  let lastRenderedSegLen = -1;
+  let lastDrawBounds = null;
 
   let sketchMilestones = [];
   let scrollMilestones = [];
+
+  const siteHeaderEl = document.querySelector('.site-header');
+  const siteFooterEl = document.querySelector('.site-footer');
+
+  function updateThemeColor() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    strokeColor = isDark ? '#f59e0b' : '#d97706';
+  }
+  updateThemeColor();
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) {
@@ -119,6 +138,8 @@ export function initFlowCanvas() {
     const aboutBounds = getPageBounds(aboutSection);
     const sectionHeaderBounds = getPageBounds(sectionHeader);
     const footerBounds = getPageBounds(siteFooter);
+    cachedHeaderBottom = siteHeaderEl ? Math.max(0, siteHeaderEl.getBoundingClientRect().bottom) : 0;
+    cachedFooterTopPage = footerBounds ? footerBounds.top : Infinity;
 
     const waypoints = [];
     const recordedSketches = [];
@@ -127,7 +148,7 @@ export function initFlowCanvas() {
       buildPath();
       // The placeholder's distances are stale now: without this, the sketch stays incomplete until the next scroll
       targetHeadDist = getTargetDistForScroll(window.scrollY || window.pageYOffset);
-      if (prefersReducedMotion) render(performance.now());
+      requestRender(true);
     };
 
     // 1. Multi-Post Index / Blog List Page / Category Flow Page
@@ -706,7 +727,7 @@ export function initFlowCanvas() {
     }
 
     // Sample into dense points
-    pathPoints = sampleSpline(waypoints, 4);
+    pathPoints = sampleSpline(waypoints, 6);
 
     // Precalculate cumulative distances
     pathDistances = [0];
@@ -870,11 +891,14 @@ export function initFlowCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
+    isMobile = width < 800;
     flowCanvas.width = Math.round(width * dpr);
     flowCanvas.height = Math.round(height * dpr);
     ctx.resetTransform();
     ctx.scale(dpr, dpr);
+    lastDrawBounds = null;
     buildPath();
+    requestRender(true);
   }
 
   function getIndexAtDistance(dist) {
@@ -914,6 +938,15 @@ export function initFlowCanvas() {
     return last.dist;
   }
 
+  function requestRender(forceRedraw = false) {
+    if (forceRedraw) needsRedraw = true;
+    if (prefersReducedMotion || document.hidden) return;
+    if (animationFrameId === null) {
+      lastTime = performance.now();
+      animationFrameId = requestAnimationFrame(render);
+    }
+  }
+
   function onScroll() {
     isUserScrolling = true;
     if (scrollTimeout) clearTimeout(scrollTimeout);
@@ -923,21 +956,21 @@ export function initFlowCanvas() {
 
     const scrollY = window.scrollY || window.pageYOffset;
     targetHeadDist = getTargetDistForScroll(scrollY);
+    requestRender();
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  const siteHeaderEl = document.querySelector('.site-header');
-  const siteFooterEl = document.querySelector('.site-footer');
-
   function render(timeNow) {
+    animationFrameId = null;
+
     const dt = Math.min(0.1, Math.max(0, (timeNow - lastTime) / 1000));
     lastTime = timeNow;
 
-    ctx.clearRect(0, 0, width, height);
+    let segSettled = true;
+    let headSettled = true;
 
     if (pathPoints.length >= 2 && totalPathLength > 0) {
-      const isMobile = window.innerWidth < 800;
       const baseSegLen = isMobile ? 550 : 850;
       let targetSegLen = baseSegLen;
 
@@ -951,6 +984,7 @@ export function initFlowCanvas() {
       const segDiff = targetSegLen - currentSegLen;
       if (Math.abs(segDiff) > 0.25) {
         currentSegLen += segDiff * segAlpha;
+        segSettled = false;
       } else {
         currentSegLen = targetSegLen;
       }
@@ -959,66 +993,128 @@ export function initFlowCanvas() {
       const headDiff = targetHeadDist - currentHeadDist;
       if (Math.abs(headDiff) > 0.25) {
         currentHeadDist += headDiff * headAlpha;
+        headSettled = false;
       } else {
         currentHeadDist = targetHeadDist;
       }
 
-      const head = Math.min(totalPathLength, Math.max(currentSegLen * 0.4, currentHeadDist));
-      const tail = Math.max(0, head - currentSegLen);
+      const scrollY = window.scrollY || window.pageYOffset;
+      const scrollX = window.scrollX || window.pageXOffset;
 
-      const iTail = getIndexAtDistance(tail);
-      const iHead = getIndexAtDistance(head);
+      const changed = needsRedraw ||
+        scrollY !== lastRenderedScrollY ||
+        scrollX !== lastRenderedScrollX ||
+        currentHeadDist !== lastRenderedHeadDist ||
+        currentSegLen !== lastRenderedSegLen;
 
-      if (iHead > iTail) {
-        const scrollY = window.scrollY || window.pageYOffset;
-        const scrollX = window.scrollX || window.pageXOffset;
+      if (changed) {
+        if (lastDrawBounds) {
+          const pad = 8;
+          const cx0 = Math.max(0, Math.floor(lastDrawBounds.minX - pad));
+          const cy0 = Math.max(0, Math.floor(lastDrawBounds.minY - pad));
+          const cx1 = Math.min(width, Math.ceil(lastDrawBounds.maxX + pad));
+          const cy1 = Math.min(height, Math.ceil(lastDrawBounds.maxY + pad));
+          if (cx1 > cx0 && cy1 > cy0) {
+            ctx.clearRect(cx0, cy0, cx1 - cx0, cy1 - cy0);
+          }
+          lastDrawBounds = null;
+        } else {
+          ctx.clearRect(0, 0, width, height);
+        }
 
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const strokeColor = isDark ? '#f59e0b' : '#d97706';
+        const head = Math.min(totalPathLength, Math.max(currentSegLen * 0.4, currentHeadDist));
+        const tail = Math.max(0, head - currentSegLen);
 
-        // Clip between header bottom and footer top so the line emerges from behind
-        // the (frosted-glass) header and tucks cleanly behind the footer.
-        const clipTop = siteHeaderEl ? Math.max(0, siteHeaderEl.getBoundingClientRect().bottom) : 0;
-        const clipBottom = siteFooterEl ? Math.min(height, siteFooterEl.getBoundingClientRect().top) : height;
-        const clipHeight = Math.max(0, clipBottom - clipTop);
+        const iTail = getIndexAtDistance(tail);
+        const iHead = getIndexAtDistance(head);
 
-        if (clipHeight > 0) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(0, clipTop, width, clipHeight);
-          ctx.clip();
+        if (iHead > iTail) {
+          // Clip between header bottom and footer top so the line emerges from behind
+          // the (frosted-glass) header and tucks cleanly behind the footer.
+          const clipTop = cachedHeaderBottom;
+          const clipBottom = Math.min(height, cachedFooterTopPage - scrollY);
+          const clipHeight = Math.max(0, clipBottom - clipTop);
 
-          ctx.beginPath();
-          let started = false;
+          if (clipHeight > 0) {
+            let minX = Infinity;
+            let minY = Infinity;
+            let maxX = -Infinity;
+            let maxY = -Infinity;
+            let hasVisible = false;
 
-          for (let i = iTail; i <= iHead; i++) {
-            const pt = pathPoints[i];
-            const vx = pt.x - scrollX;
-            const vy = pt.y - scrollY;
-
-            if (vy >= -120 && vy <= height + 120 && vx >= -120 && vx <= width + 120) {
-              if (!started) {
-                ctx.moveTo(vx, vy);
-                started = true;
-              } else {
-                ctx.lineTo(vx, vy);
+            for (let i = iTail; i <= iHead; i++) {
+              const pt = pathPoints[i];
+              const vx = pt.x - scrollX;
+              const vy = pt.y - scrollY;
+              if (vy >= -120 && vy <= height + 120 && vx >= -120 && vx <= width + 120) {
+                hasVisible = true;
+                if (vx < minX) minX = vx;
+                if (vx > maxX) maxX = vx;
+                if (vy < minY) minY = vy;
+                if (vy > maxY) maxY = vy;
               }
-            } else if (started) {
-              started = false;
+            }
+
+            if (hasVisible) {
+              const strokeMargin = 4;
+              const needsClip = (clipTop > 0 && minY < clipTop + strokeMargin) ||
+                (clipBottom < height && maxY > clipBottom - strokeMargin);
+
+              if (needsClip) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(0, clipTop, width, clipHeight);
+                ctx.clip();
+              }
+
+              ctx.beginPath();
+              let started = false;
+
+              for (let i = iTail; i <= iHead; i++) {
+                const pt = pathPoints[i];
+                const vx = pt.x - scrollX;
+                const vy = pt.y - scrollY;
+
+                if (vy >= -120 && vy <= height + 120 && vx >= -120 && vx <= width + 120) {
+                  if (!started) {
+                    ctx.moveTo(vx, vy);
+                    started = true;
+                  } else {
+                    ctx.lineTo(vx, vy);
+                  }
+                } else if (started) {
+                  started = false;
+                }
+              }
+
+              ctx.strokeStyle = strokeColor;
+              ctx.lineWidth = isMobile ? 1.8 : 2.4;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.stroke();
+
+              if (needsClip) {
+                ctx.restore();
+              }
+
+              lastDrawBounds = { minX, minY, maxX, maxY };
             }
           }
-
-          ctx.strokeStyle = strokeColor;
-          ctx.lineWidth = isMobile ? 1.8 : 2.4;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.stroke();
-          ctx.restore();
         }
+
+        lastRenderedScrollY = scrollY;
+        lastRenderedScrollX = scrollX;
+        lastRenderedHeadDist = currentHeadDist;
+        lastRenderedSegLen = currentSegLen;
+        needsRedraw = false;
       }
+    } else if (needsRedraw) {
+      ctx.clearRect(0, 0, width, height);
+      lastDrawBounds = null;
+      needsRedraw = false;
     }
 
-    if (!prefersReducedMotion && !document.hidden) {
+    if ((!segSettled || !headSettled) && !prefersReducedMotion && !document.hidden) {
       animationFrameId = requestAnimationFrame(render);
     }
   }
@@ -1043,20 +1139,24 @@ export function initFlowCanvas() {
       // The distances before the head may have changed: keep the head where it was relative to its target
       targetHeadDist = getTargetDistForScroll(window.scrollY || window.pageYOffset);
       currentHeadDist = targetHeadDist + headOffset;
+      requestRender(true);
     });
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !prefersReducedMotion) {
-      // The frame queued before the tab was hidden is still pending: replace it, don't add a second loop
-      cancelAnimationFrame(animationFrameId);
-      lastTime = performance.now();
-      animationFrameId = requestAnimationFrame(render);
+    if (document.hidden) {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    } else if (!prefersReducedMotion) {
+      requestRender();
     }
   });
 
   const themeObserver = new MutationObserver(() => {
-    if (prefersReducedMotion) render(performance.now());
+    updateThemeColor();
+    requestRender(true);
   });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -1064,6 +1164,10 @@ export function initFlowCanvas() {
   resize();
   onScroll();
   currentHeadDist = targetHeadDist;
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
   render(performance.now());
 
   if ('ResizeObserver' in window) {

@@ -55,7 +55,7 @@
           {{ $targetUrl := "" }}
           {{ range $.AllTranslations }}
             {{ if eq .Language.Lang $targetLang }}
-              {{ $targetUrl = .RelPermalink }}
+              {{ $targetUrl = partial "clean-url.html" .RelPermalink }}
             {{ end }}
           {{ end }}
           {{ if eq $targetUrl "" }}

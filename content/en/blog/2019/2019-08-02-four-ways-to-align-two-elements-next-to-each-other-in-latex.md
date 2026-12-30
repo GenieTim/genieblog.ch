@@ -27,7 +27,7 @@ Note that all code is stripped in order to reduce the length of this post.
 
 [Flowfram](https://ctan.org/pkg/flowfram?lang=en) is a package which has to be included and configured.
 In the following, I will only list the way how to align two simple image elements next to each other, even though this package provides much more possibilities.
-Please refer to the [documentation](http://mirrors.ctan.org/macros/latex/contrib/flowfram/flowfram.pdf) for more informations.
+Please refer to the [documentation](https://mirror.ctan.org/macros/latex/contrib/flowfram/flowfram-manual.pdf) for more informations.
 
 ```tex
 % ...

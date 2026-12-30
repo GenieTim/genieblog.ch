@@ -178,9 +178,12 @@ button, input {
   left: 0;
   height: 3px;
   background: var(--accent-gradient);
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
   z-index: 100;
-  transition: width 100ms ease-out;
+  transition: transform 100ms ease-out;
+  will-change: transform;
 }
 
 /* ==========================================================================

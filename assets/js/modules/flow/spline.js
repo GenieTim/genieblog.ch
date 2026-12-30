@@ -53,7 +53,12 @@ export function sampleSpline(guidePoints, step = 4) {
     const dx = p2.x - p1.x;
     const dy = p2.y - p1.y;
     const chord = Math.sqrt(dx * dx + dy * dy);
-    const steps = Math.max(3, Math.ceil(chord / step));
+    const steps = Math.max(1, Math.ceil(chord / step));
+
+    if (steps === 1) {
+      points.push(p1);
+      continue;
+    }
 
     for (let s = 0; s < steps; s++) {
       const t = s / steps;

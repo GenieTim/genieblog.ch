@@ -14,7 +14,7 @@
     </div>
 
     <h3 class="post-card-title">
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <a href="{{ partial "clean-url.html" .RelPermalink }}">{{ .Title }}</a>
     </h3>
 
     <div class="post-card-excerpt">
@@ -34,7 +34,7 @@
           </a>
         {{ end }}
       </div>
-      <a href="{{ .RelPermalink }}" class="read-more-link" aria-label="{{ i18n "read_more" }}: {{ .Title }}">
+      <a href="{{ partial "clean-url.html" .RelPermalink }}" class="read-more-link" aria-label="{{ i18n "read_more" }}: {{ .Title }}">
         {{ i18n "read_more" }} →
       </a>
     </div>

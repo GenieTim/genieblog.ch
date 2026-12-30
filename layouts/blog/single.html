@@ -117,7 +117,7 @@
   <nav class="post-navigation" aria-label="Article navigation">
     <div>
       {{ with .PrevInSection }}
-      <a href="{{ .RelPermalink }}" class="post-nav-card" style="display: block;">
+      <a href="{{ partial "clean-url.html" .RelPermalink }}" class="post-nav-card" style="display: block;">
         <div class="post-nav-label">← {{ i18n "older_post" }}</div>
         <div class="post-nav-title">{{ .Title }}</div>
       </a>
@@ -125,7 +125,7 @@
     </div>
     <div style="text-align: right;">
       {{ with .NextInSection }}
-      <a href="{{ .RelPermalink }}" class="post-nav-card" style="display: block;">
+      <a href="{{ partial "clean-url.html" .RelPermalink }}" class="post-nav-card" style="display: block;">
         <div class="post-nav-label">{{ i18n "newer_post" }} →</div>
         <div class="post-nav-title">{{ .Title }}</div>
       </a>

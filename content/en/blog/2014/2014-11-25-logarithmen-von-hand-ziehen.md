@@ -21,10 +21,13 @@ aliases:
 
 How does a calculator draw the logarithm? I would like to investigate this question in this article and use HTML and JavaScript to program the first step of a corresponding logarithmic puller.
 
-## From logb () to lg ()
+## From <inline-math>\log_b()</inline-math> to <inline-math>\lg()</inline-math>
 
-First, it is worth looking at the conversion formula for the log of ten: logb (x) = loga (x) / loga (b)
-Thus logb (x) = log10 (x) / log10 (b) and the only logarithm that still has to be drawn is the decadic one, also written as lg ().
+First, it is worth looking at the conversion formula for the log of ten:
+
+<math>\log_b(x) = \frac{\log_a(x)}{\log_a(b)}</math>
+
+Thus <inline-math>\log_b(x) = \frac{\log_{10}(x)}{\log_{10}(b)}</inline-math> and the only logarithm that still has to be drawn is the decadic one, also written as <inline-math>\lg()</inline-math>.
 
 What is that supposed to achieve? The logarithm of 10 is worlds easier than most other numbers.
 In addition, you only have to program a way in which the logarithm should be drawn, and not a separate path for every other logarithm.
@@ -110,8 +113,8 @@ Gibt den Logarithmus mit 15 Stellen aus */
         return gesucht.replace("0000000000", "0");
     }
 
-We always limit ourselves to one digit, more precisely: to the _i-_th digit.
-We then count up the temporary number c in steps of one until it is greater or corresponds to the value entered the first time, the other times the entry without the first_i_ digits.
+We always limit ourselves to one digit, more precisely: to the <inline-math>i</inline-math>-th digit.
+We then count up the temporary number <inline-math>c</inline-math> in steps of one until it is greater or corresponds to the value entered the first time, the other times the entry without the first <inline-math>i</inline-math> digits.
 The rear digits are moved to the front with `number = power (number, base)`.
 
 And what does `power ()` stand for? This is our replacement for `Math.pow ()`. Yes, admittedly, this choice of name is not very imaginative.
