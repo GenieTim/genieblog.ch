@@ -40,43 +40,58 @@
     {{ $cats = slice .term }}
   {{ end }}
 
+  {{/* Each line: sketch name -> lower-case categories. Every category may appear only once. */}}
+  {{ $clusters := dict
+    "polymer" (slice "polymer" "materials" "lammps" "macromolecule")
+    "flask" (slice "chemistry" "chemie")
+    "barchart" (slice "barplot" "r" "excel" "statistics" "statistik" "presentation" "präsentation" "powerpoint" "indesign" "format")
+    "envelope" (slice "back-of-the-envelope calculation" "ueberschlagsrechnung" "überschlagsrechnung")
+    "calculator" (slice "mathematik" "mathematics" "math" "logarithmus" "taschenrechner" "calculator")
+    "stopwatch" (slice "performance" "leistung" "benchmark")
+    "wrench" (slice "tools" "werkzeuge")
+    "gamepad" (slice "game" "games" "spiel" "spiele" "libgdx")
+    "cog" (slice "config" "settings" "setup" "app")
+    "shield" (slice "security" "sicherheit" "vulnerability" "privacy" "exploit" "conspiracy" "verschwoerung" "verschwörung" "hope" "hoffnung" "imprint" "impressum" "legal")
+    "leaf" (slice "natur" "nature" "garten" "garden" "balkon" "balcon" "pflanzen")
+    "quotes" (slice "quote" "zitat")
+    "soup" (slice "food" "essen")
+    "mug" (slice "welcome" "willkommen" "hello world" "hallo welt" "note" "notiz" "genieblog" "tim bernhard" "about" "ueber mich")
+    "magnifier" (slice "search" "suche" "elasticsearch" "elastica" "bing" "spotlight")
+    "penguin" (slice "linux" "debian" "lubuntu")
+    "server" (slice "server" "cubietruck" "os" "betriebssystem" "netatalk" "nand" "joomla" "wordpress" "pipefy")
+    "chip" (slice "computer" "hardware" "windows")
+    "browser" (slice "browser" "website" "webstudio" "web" "html5" "css" "reading mode" "lesemodus")
+    "latex" (slice "latex" "typography" "writing" "office")
+    "gradcap" (slice "studium" "studies" "thesis" "phd" "dissertation")
+    "elephant" (slice "php")
+    "snake" (slice "python")
+    "code" (slice "software" "programming" "code" "programmierung" "javascript" "java" "c#" "c++" "svelte" "symfony" "angular" "svg" "image")
+    "terminal" (slice "tutorial" "guide" "cli" "bash" "shell" "ssh" "runit")
+    "lightbulb" (slice "ideas" "thoughts" "idea" "idee" "research" "paper" "brainstorm")
+    "mobile" (slice "cortana vs. siri" "cortana" "siri" "windows phone" "ios" "android" "mobile")
+    "cathedral" (slice "moskau" "moscow" "st. petersburg")
+    "globe" (slice "sprachaufenthalt" "language exchange" "travel" "languages" "reisen")
+    "tuningfork" (slice "vibration" "normal mode analysis" "spectroscopy")
+    "atom" (slice "science" "quantum" "simulation" "physics")
+  }}
+  {{/* Broad categories say little about a post: they only decide if none of the others matches. */}}
+  {{ $broad := slice "studies" "studium" "programming" "programmierung" "language exchange" "sprachaufenthalt" "tutorial" "note" "notiz" "php" "symfony" "java" "linux" "genieblog" }}
+
+  {{ $specificCats := slice }}
+  {{ $broadCats := slice }}
   {{ range $cats }}
+    {{ $cat := . | lower }}
+    {{ if in $broad $cat }}
+      {{ $broadCats = $broadCats | append $cat }}
+    {{ else }}
+      {{ $specificCats = $specificCats | append $cat }}
+    {{ end }}
+  {{ end }}
+
+  {{ range $cat := $specificCats | append $broadCats }}
     {{ if not $sketchType }}
-      {{ $cat := . | lower }}
-      {{ if or (eq $cat "polymer") (eq $cat "chemistry") (eq $cat "chemie") (eq $cat "materials") (eq $cat "lammps") (eq $cat "macromolecule") }}
-        {{ $sketchType = "polymer" }}
-      {{ else if or (eq $cat "barplot") (eq $cat "r") (eq $cat "excel") (eq $cat "statistics") (eq $cat "statistik") (eq $cat "presentation") (eq $cat "präsentation") (eq $cat "powerpoint") (eq $cat "indesign") (eq $cat "format") }}
-        {{ $sketchType = "chart" }}
-      {{ else if or (eq $cat "mathematik") (eq $cat "mathematics") (eq $cat "math") (eq $cat "logarithmus") (eq $cat "taschenrechner") (eq $cat "calculator") (eq $cat "ueberschlagsrechnung") (eq $cat "back-of-the-envelope calculation") }}
-        {{ $sketchType = "calculator" }}
-      {{ else if or (eq $cat "tools") (eq $cat "werkzeuge") (eq $cat "config") (eq $cat "settings") (eq $cat "setup") (eq $cat "app") }}
-        {{ $sketchType = "gear" }}
-      {{ else if or (eq $cat "security") (eq $cat "sicherheit") (eq $cat "vulnerability") (eq $cat "privacy") (eq $cat "exploit") (eq $cat "conspiracy") (eq $cat "verschwoerung") (eq $cat "hope") (eq $cat "hoffnung") (eq $cat "imprint") (eq $cat "impressum") (eq $cat "legal") }}
-        {{ $sketchType = "shield" }}
-      {{ else if or (eq $cat "natur") (eq $cat "nature") (eq $cat "garten") (eq $cat "garden") (eq $cat "balkon") (eq $cat "balcon") (eq $cat "pflanzen") }}
-        {{ $sketchType = "garden" }}
-      {{ else if or (eq $cat "welcome") (eq $cat "willkommen") (eq $cat "hello world") (eq $cat "hallo welt") (eq $cat "food") (eq $cat "essen") (eq $cat "quote") (eq $cat "note") (eq $cat "genieblog") (eq $cat "tim bernhard") (eq $cat "about") (eq $cat "ueber mich") }}
-        {{ $sketchType = "coffee" }}
-      {{ else if or (eq $cat "server") (eq $cat "cubietruck") (eq $cat "lubuntu") (eq $cat "linux") (eq $cat "debian") (eq $cat "os") (eq $cat "betriebssystem") (eq $cat "netatalk") (eq $cat "nand") (eq $cat "joomla") (eq $cat "wordpress") (eq $cat "pipefy") (eq $cat "elasticsearch") (eq $cat "elastica") }}
-        {{ $sketchType = "server" }}
-      {{ else if or (eq $cat "computer") (eq $cat "hardware") (eq $cat "windows") }}
-        {{ $sketchType = "chip" }}
-      {{ else if or (eq $cat "browser") (eq $cat "website") (eq $cat "webstudio") (eq $cat "web") (eq $cat "html5") (eq $cat "css") (eq $cat "reading mode") (eq $cat "lesemodus") }}
-        {{ $sketchType = "browser" }}
-      {{ else if or (eq $cat "latex") (eq $cat "studium") (eq $cat "studies") (eq $cat "thesis") (eq $cat "phd") (eq $cat "typography") (eq $cat "writing") (eq $cat "dissertation") (eq $cat "office") }}
-        {{ $sketchType = "latex" }}
-      {{ else if or (eq $cat "software") (eq $cat "programming") (eq $cat "code") (eq $cat "programmierung") (eq $cat "javascript") (eq $cat "php") (eq $cat "java") (eq $cat "python") (eq $cat "c#") (eq $cat "c++") (eq $cat "svelte") (eq $cat "symfony") (eq $cat "libgdx") (eq $cat "angular") (eq $cat "svg") (eq $cat "image") }}
-        {{ $sketchType = "code" }}
-      {{ else if or (eq $cat "tutorial") (eq $cat "guide") (eq $cat "cli") (eq $cat "bash") (eq $cat "shell") (eq $cat "ssh") (eq $cat "runit") }}
-        {{ $sketchType = "terminal" }}
-      {{ else if or (eq $cat "ideas") (eq $cat "thoughts") (eq $cat "idea") (eq $cat "idee") (eq $cat "research") (eq $cat "paper") (eq $cat "brainstorm") }}
-        {{ $sketchType = "lightbulb" }}
-      {{ else if or (eq $cat "cortana vs. siri") (eq $cat "cortana") (eq $cat "siri") (eq $cat "windows phone") (eq $cat "ios") (eq $cat "android") (eq $cat "mobile") }}
-        {{ $sketchType = "mobile" }}
-      {{ else if or (eq $cat "sprachaufenthalt") (eq $cat "language exchange") (eq $cat "moskau") (eq $cat "moscow") (eq $cat "st. petersburg") (eq $cat "travel") (eq $cat "languages") (eq $cat "reisen") }}
-        {{ $sketchType = "globe" }}
-      {{ else if or (eq $cat "science") (eq $cat "quantum") (eq $cat "simulation") (eq $cat "physics") }}
-        {{ $sketchType = "atom" }}
+      {{ range $name, $terms := $clusters }}
+        {{ if in $terms $cat }}{{ $sketchType = $name }}{{ end }}
       {{ end }}
     {{ end }}
   {{ end }}

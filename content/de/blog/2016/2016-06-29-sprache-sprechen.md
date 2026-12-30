@@ -4,6 +4,7 @@ date: '2016-06-29 14:00:20+00:00'
 author: Tim Bernhard
 slug: sprache-sprechen
 draft: false
+sketch: bubbles
 categories:
   - Sprachaufenthalt
   - Moskau

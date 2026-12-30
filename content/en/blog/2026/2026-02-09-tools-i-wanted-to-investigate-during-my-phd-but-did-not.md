@@ -4,7 +4,7 @@ date: '2026-02-09 13:39:45'
 author: Tim Bernhard
 slug: tools-i-wanted-to-investigate-during-my-phd-but-did-not
 draft: false
-sketch: polymer
+sketch: wrench
 categories:
   - Studies
   - Tools

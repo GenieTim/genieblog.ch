@@ -4,6 +4,7 @@ date: '2016-06-23 14:40:44+00:00'
 author: Tim Bernhard
 slug: ueber-verkehr
 draft: false
+sketch: car
 categories:
   - Language Exchange
   - Moscow

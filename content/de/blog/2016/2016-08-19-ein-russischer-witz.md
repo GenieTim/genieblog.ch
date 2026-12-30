@@ -4,6 +4,7 @@ date: '2016-08-19 16:00:49+00:00'
 author: Tim Bernhard
 slug: ein-russischer-witz
 draft: false
+sketch: quotes
 categories:
   - Sprachaufenthalt
   - Moskau

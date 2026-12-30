@@ -4,6 +4,7 @@ date: '2016-08-10 17:32:23+00:00'
 author: Tim Bernhard
 slug: ueber-essen
 draft: false
+sketch: soup
 categories:
   - Language Exchange
 translationKey: 2016-08-10-ueber-essen

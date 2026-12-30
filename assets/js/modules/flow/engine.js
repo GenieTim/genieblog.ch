@@ -50,6 +50,35 @@ export function initFlowCanvas() {
     ];
   }
 
+  // Lead-in for a line arriving from the right at a sketch that starts on its left:
+  // pass above the sketch and come down beside it, so that the line never crosses the drawing
+  function getOverheadLeadIn(sketchPts, isMobile) {
+    const gap = isMobile ? 14 : 24;
+    const run = isMobile ? 18 : 35;
+    const xs = sketchPts.map(p => p.x);
+    const minX = Math.min(...xs);
+    const maxX = Math.max(...xs);
+    const overY = Math.min(...sketchPts.map(p => p.y)) - gap;
+
+    // Arrive along the direction in which the sketch starts
+    const pStart = sketchPts[0];
+    const pNext = sketchPts[Math.min(sketchPts.length - 1, 3)];
+    const inDx = pNext.x - pStart.x;
+    const inDy = pNext.y - pStart.y;
+    const inLen = Math.hypot(inDx, inDy) || 1;
+    const approach = { x: pStart.x - (inDx / inLen) * run, y: pStart.y - (inDy / inLen) * run };
+
+    const points = [{ x: maxX, y: overY }];
+    if (approach.y - overY > gap * 2) {
+      const sideX = Math.min(minX, approach.x) - gap * 0.5;
+      points.push({ x: sideX + gap, y: overY });
+      points.push({ x: sideX, y: overY + gap });
+      points.push({ x: sideX, y: approach.y - gap });
+    }
+    points.push(approach);
+    return points;
+  }
+
   // Helper to get element bounds in page coordinates
   function getPageBounds(el) {
     if (!el) return null;
@@ -93,6 +122,8 @@ export function initFlowCanvas() {
 
     const onAsyncSketchLoaded = () => {
       buildPath();
+      // The placeholder's distances are stale now: without this, the sketch stays incomplete until the next scroll
+      targetHeadDist = getTargetDistForScroll(window.scrollY || window.pageYOffset);
       if (prefersReducedMotion) render(performance.now());
     };
 
@@ -149,11 +180,7 @@ export function initFlowCanvas() {
 
           if (sketchPts.length > 0) {
             const pStart = sketchPts[0];
-            const pNext = sketchPts[Math.min(sketchPts.length - 1, 3)];
-            const inDx = pNext.x - pStart.x;
-            const inDy = pNext.y - pStart.y;
-            const inLen = Math.hypot(inDx, inDy) || 1;
-            waypoints.push({ x: pStart.x - (inDx / inLen) * 35, y: pStart.y - (inDy / inLen) * 35 });
+            waypoints.push(...getOverheadLeadIn(sketchPts, isMobile));
             waypoints.push(...sketchPts);
 
             const pLast = sketchPts[sketchPts.length - 1];
@@ -424,8 +451,7 @@ export function initFlowCanvas() {
           if (sketchPts.length > 0) {
             const pStart = sketchPts[0];
             waypoints.push({ x: isMobile ? winW - 15 : gutterX, y: stageBounds.top - 15 });
-            waypoints.push({ x: Math.min(winW - 20, stageBounds.right - 10), y: stageBounds.top + 20 });
-            waypoints.push({ x: Math.max(stageBounds.left + 20, pStart.x - 15), y: pStart.y - 10 });
+            waypoints.push(...getOverheadLeadIn(sketchPts, isMobile));
             waypoints.push(...sketchPts);
 
             const pLast = sketchPts[sketchPts.length - 1];

@@ -4,6 +4,7 @@ date: '2016-08-04 20:22:25+00:00'
 author: Tim Bernhard
 slug: der-erste-arbeitstag
 draft: false
+sketch: globe
 categories:
   - Sprachaufenthalt
   - St. Petersburg

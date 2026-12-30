@@ -4,6 +4,7 @@ date: '2016-07-13 13:00:11+00:00'
 author: Tim Bernhard
 slug: und-das-wetter-war-wie
 draft: false
+sketch: umbrella
 categories:
   - Sprachaufenthalt
   - Moskau

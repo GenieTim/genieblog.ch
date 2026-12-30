@@ -4,6 +4,7 @@ date: '2026-02-09 14:45:20'
 author: Tim Bernhard
 slug: citeauthors-of-multiple-publications-in-latex
 draft: false
+sketch: quotes
 categories:
   - LaTeX
   - Python
